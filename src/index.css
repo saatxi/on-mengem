@@ -1,10 +1,7 @@
 @import 'tailwindcss';
 @import './styles/classic.css';
-@import './styles/guia.css';
-@import './styles/neo.css';
-@import './styles/sticker.css';
 
-/* Mecànica compartida per tots els estils: animacions i utilitats. L'aspecte (colors, formes, fonts, ombres) és a src/styles/. */
+/* Mecànica comuna: animacions i utilitats. L'aspecte (colors, formes, fonts, ombres) és a src/styles/. */
 @theme {
   /* Corba de les entrades i de la píndola lliscant: arrenca de pressa i frena suau */
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -17,14 +14,8 @@
   --animate-slide-down: slide-down 200ms ease-in forwards;
   --animate-toast-timer: toast-timer linear forwards;
   --animate-pop: pop 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-burst: burst 550ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   --animate-shimmer: shimmer 1.4s ease-in-out infinite;
-  --animate-float: float 3.2s ease-in-out infinite alternate;
   --animate-rise: rise 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  --animate-drift-1: drift-1 14s ease-in-out infinite alternate;
-  --animate-drift-2: drift-2 18s ease-in-out infinite alternate;
-  --animate-drift-3: drift-3 16s ease-in-out infinite alternate;
-  --animate-beam: beam 2.6s linear infinite;
 
   @keyframes fade-in {
     from {
@@ -65,19 +56,10 @@
       transform: scaleX(0);
     }
   }
-  /* Estrella que es marca com a favorita, amb les espurnes de FavoriteBurst */
+  /* Estrella que es marca com a favorita */
   @keyframes pop {
     40% {
-      transform: scale(1.35);
-    }
-  }
-  @keyframes burst {
-    from {
-      transform: rotate(var(--burst-angle)) translateY(-0.5rem) scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: rotate(var(--burst-angle)) translateY(-1.25rem) scale(0.3);
+      transform: scale(1.2);
     }
   }
   @keyframes shimmer {
@@ -85,46 +67,12 @@
       transform: translateX(100%);
     }
   }
-  /* Icona i emojis dels estats buits */
-  @keyframes float {
-    to {
-      transform: translateY(-0.375rem);
-    }
-  }
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
+      transform: translateY(8px);
     }
   }
-  /* Taques del fons de la pantalla d'inici */
-  @keyframes drift-1 {
-    to {
-      transform: translate(7rem, 5rem) scale(1.15);
-    }
-  }
-  @keyframes drift-2 {
-    to {
-      transform: translate(-8rem, -4rem) scale(0.9);
-    }
-  }
-  @keyframes drift-3 {
-    to {
-      transform: translate(-9rem, 2.5rem) scale(1.2);
-    }
-  }
-  @keyframes beam {
-    to {
-      --beam-angle: 360deg;
-    }
-  }
-}
-
-/* Angle animable de la vora de border-beam */
-@property --beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
 }
 
 :root {
@@ -132,7 +80,7 @@
   --bottom-nav-h: calc(4rem + env(safe-area-inset-bottom));
 }
 
-/* Tema clar, fosc o del sistema: només decideix color-scheme; cada estil dona els valors amb light-dark() (src/styles/) */
+/* Tema clar, fosc o del sistema: només decideix color-scheme; els valors es donen amb light-dark() (src/styles/) */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
@@ -149,25 +97,21 @@
 
 /*
  * Ombres semàntiques. La forma és la de Tailwind (shadow-md…, amb --tw-shadow-color perquè shadow-accent/25 hi funcioni) i
- * cada estil en regula la intensitat amb --elev-* (0 les deixa a zero i no es veuen).
+ * src/styles/ en regula la intensitat amb --elev-* (0 les deixa a zero i no es veuen).
  */
 @utility shadow-card {
-  --tw-shadow: calc(var(--shadow-x-card) * var(--shadow-soft)) calc(1px * var(--elev-card) * var(--shadow-soft))
-      calc(2px * var(--elev-card) * var(--shadow-soft) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(5% * var(--shadow-alpha)), transparent)),
-    var(--shadow-x-card) calc(4px * var(--elev-card)) calc(16px * var(--elev-card) * var(--shadow-blur))
-      calc(-4px * var(--elev-card) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(8% * var(--shadow-alpha)), transparent));
+  --tw-shadow: 0 calc(1px * var(--elev-card)) calc(2px * var(--elev-card))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 5%, transparent)),
+    0 calc(4px * var(--elev-card)) calc(16px * var(--elev-card)) calc(-4px * var(--elev-card))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 8%, transparent));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
 @utility shadow-card-hover {
-  --tw-shadow: calc(var(--shadow-x-card-hover) * var(--shadow-soft)) calc(2px * var(--elev-card-hover) * var(--shadow-soft))
-      calc(4px * var(--elev-card-hover) * var(--shadow-soft) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(6% * var(--shadow-alpha)), transparent)),
-    var(--shadow-x-card-hover) calc(16px * var(--elev-card-hover)) calc(32px * var(--elev-card-hover) * var(--shadow-blur))
-      calc(-8px * var(--elev-card-hover) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(16% * var(--shadow-alpha)), transparent));
+  --tw-shadow: 0 calc(2px * var(--elev-card-hover)) calc(4px * var(--elev-card-hover))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 6%, transparent)),
+    0 calc(16px * var(--elev-card-hover)) calc(32px * var(--elev-card-hover)) calc(-8px * var(--elev-card-hover))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 16%, transparent));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
@@ -203,7 +147,7 @@
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
-/* Gruix de les vores (anell i vora): 1px al Clàssic i més gruixut en estils de contorns marcats */
+/* Gruix de les vores (anell i vora): definit a src/styles/ */
 @utility ring-thin {
   --tw-ring-shadow: 0 0 0 calc(var(--edge-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -213,68 +157,16 @@
   border-width: var(--edge-width);
 }
 
-/* Títols i xifres grans: la lletra, el gruix i l'espaiat els decideix cada estil */
+/* Títols i xifres grans: la lletra, el gruix i l'espaiat són a src/styles/ */
 @utility heading {
   font-family: var(--font-display);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
-  text-shadow: var(--heading-glow);
 }
 
 /* Degradat de marca (logo, botó flotant, accions destacades) */
 @utility bg-brand {
   background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-}
-
-/* Fons suau del to de cada cuina (--cuisine-hue, vegeu CUISINE_STYLES); sense light-dark() es queda el clar */
-@utility bg-cuisine {
-  background-color: oklch(95% var(--cuisine-chroma) var(--cuisine-hue, 40));
-
-  /* Dins de @supports perquè Lightning CSS no reescrigui light-dark() (com a :root) */
-  @supports (color: light-dark(#000, #fff)) {
-    background-color: light-dark(
-      oklch(95% var(--cuisine-chroma) var(--cuisine-hue, 40)),
-      oklch(30% var(--cuisine-chroma-dark) var(--cuisine-hue, 40))
-    );
-  }
-}
-
-/*
- * Halo que segueix el cursor per sobre d'una targeta (--spot-x i --spot-y, vegeu trackSpotlight), del to --spot-hue.
- * Només amb ratolí; va per sota del contingut gràcies a isolation.
- */
-@utility spotlight {
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      18rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-      oklch(70% 0.16 var(--spot-hue, 40) / 0.13),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 300ms;
-
-    @supports (color: light-dark(#000, #fff)) {
-      background: radial-gradient(
-        18rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-        light-dark(oklch(70% 0.16 var(--spot-hue, 40) / 0.13), oklch(70% 0.16 var(--spot-hue, 40) / 0.2)),
-        transparent 70%
-      );
-    }
-  }
-
-  @media (hover: hover) {
-    &:hover::before {
-      opacity: 1;
-    }
-  }
 }
 
 /* Els fills entren un darrere l'altre en muntar-se (els vuit primers; la resta, alhora amb el vuitè) */
@@ -335,33 +227,10 @@
   }
 }
 
-/* Vora amb un raig de llum de marca que hi dona la volta (restaurant triat a l'atzar) */
-@utility border-beam {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-    conic-gradient(
-        from var(--beam-angle),
-        var(--color-stone-200) 0 55%,
-        var(--color-accent) 75%,
-        var(--color-accent-2) 90%,
-        var(--color-stone-200)
-      )
-      border-box;
-  animation: var(--animate-beam);
-}
-
 @layer base {
-  /* Fons general amb un halo suau de l'accent a dalt */
+  /* Fons general: paper pla */
   body {
     background-color: var(--color-stone-50);
-    background-image: radial-gradient(
-      60rem 28rem at 50% -12rem,
-      color-mix(in oklab, var(--color-accent) var(--page-glow), transparent),
-      transparent
-    );
-    background-attachment: fixed;
-    background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
     font-family: var(--font-sans);
   }

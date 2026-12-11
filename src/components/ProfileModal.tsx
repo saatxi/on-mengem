@@ -5,8 +5,6 @@ import { useAlert, useConfirm } from './ConfirmDialog';
 import { useAuth } from '../context/AuthContext';
 import { quotaErrorMessage } from '../supabase/errors';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
-import { useStyle } from '../context/StyleContext';
-import { isStyleId, STYLES } from '../styles/registry';
 import { cn } from '../utils/cn';
 import { FIELD, LABEL } from '../utils/ui';
 import { Button } from './Button';
@@ -28,7 +26,6 @@ const FOOD_AVATARS = ['🍕', '🍣', '🥘', '🍷', '🌮', '🍔', '🥗', '�
 export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) => {
   const { userProfile, updateProfile, logout, deleteAccount, authUser } = useAuth();
   const { theme, setTheme } = useTheme();
-  const { style, setStyle } = useStyle();
   const [nickname, setNickname] = useState(userProfile?.nickname || '');
   const [avatar, setAvatar] = useState(userProfile?.avatar || '🍕');
   const [isSaving, setIsSaving] = useState(false);
@@ -125,7 +122,7 @@ export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) =
           <div className="flex items-center gap-3">
             <span className="size-12 shrink-0 rounded-inner bg-accent-soft flex items-center justify-center text-2xl">{avatar}</span>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-stone-900 truncate">{nickname.trim() || 'El teu nom'}</p>
+              <p className="text-sm font-semibold text-stone-900 truncate">{nickname.trim() || 'El teu nom'}</p>
               <p className="text-xs text-stone-500">Així et veuen els altres membres dels grups</p>
             </div>
           </div>
@@ -187,7 +184,11 @@ export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) =
         {/* Tema (només en aquest navegador) */}
         <div>
           <p className={LABEL}>Aparença</p>
-          <div className="grid grid-cols-3 gap-1 rounded-inner bg-stone-100 p-1 text-xs font-semibold" role="group" aria-label="Aparença">
+          <div
+            className="grid grid-cols-3 gap-1 rounded-control bg-stone-100 p-0.75 text-xs font-medium"
+            role="group"
+            aria-label="Aparença"
+          >
             {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
               <button
                 key={value}
@@ -196,7 +197,7 @@ export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) =
                 aria-pressed={theme === value}
                 className={cn(
                   'flex items-center justify-center gap-1.5 py-2 rounded-soft transition',
-                  theme === value ? 'bg-surface text-stone-900 shadow-card' : 'text-stone-600 hover:text-stone-900',
+                  theme === value ? 'bg-surface text-stone-900 ring-thin ring-line' : 'text-stone-600 hover:text-stone-900',
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -204,27 +205,6 @@ export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) =
               </button>
             ))}
           </div>
-        </div>
-
-        {/* Estil visual (només en aquest navegador) */}
-        <div>
-          <label htmlFor="profile-style" className={LABEL}>
-            Estil
-          </label>
-          <select
-            id="profile-style"
-            value={style}
-            onChange={(e) => {
-              if (isStyleId(e.target.value)) setStyle(e.target.value);
-            }}
-            className={FIELD}
-          >
-            {STYLES.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </select>
         </div>
 
         {/* Guia de benvinguda */}

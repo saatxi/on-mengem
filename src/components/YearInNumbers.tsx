@@ -62,7 +62,7 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
           </div>
         )}
 
-        <div className="rounded-card bg-brand p-6 text-white">
+        <div className="rounded-card bg-brand p-6 text-on-accent">
           <p className="text-sm font-semibold opacity-90">Visites</p>
           <BigNumber value={summary.visits} className="text-6xl" />
           <p className="text-sm font-medium opacity-90 mt-1">
@@ -82,13 +82,13 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
             label="Mes més actiu"
             value={summary.busiestMonth && capitalize(monthName(summary.busiestMonth.month))}
             detail={summary.busiestMonth && plural(summary.busiestMonth.visits, 'visita', 'visites')}
-            className="bg-emerald-50"
+            className="bg-stone-100"
           />
           <Fact
             label="Millor nota"
             value={summary.bestRated?.name}
             detail={summary.bestRated && `${summary.bestRated.rating.toFixed(1)} ★`}
-            className="bg-amber-50"
+            className="bg-stone-100"
           />
           <Fact
             label="Més repetit"
@@ -106,13 +106,13 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
               ]
                 .filter(Boolean)
                 .join(' · ')}
-              className="col-span-2 bg-sky-50"
+              className="col-span-2 bg-stone-100"
             />
           )}
         </div>
 
         {summary.wishesFulfilled > 0 && (
-          <div className="rounded-card bg-violet-50 p-4 flex items-baseline gap-2">
+          <div className="rounded-card bg-stone-100 p-4 flex items-baseline gap-2">
             <BigNumber value={summary.wishesFulfilled} className="text-3xl text-violet-700" />
             <span className="text-sm font-semibold text-stone-700">
               {summary.wishesFulfilled === 1 ? 'desitjat complert' : 'desitjats complerts'}
@@ -120,7 +120,7 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
           </div>
         )}
 
-        <Button variant="brand" size="lg" onClick={share} className="w-full">
+        <Button variant="primary" size="lg" onClick={share} className="w-full">
           <Share2 className="w-4 h-4" />
           Compartir
         </Button>

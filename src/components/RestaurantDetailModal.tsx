@@ -3,25 +3,21 @@ import {
   X,
   Star,
   MapPin,
-  Calendar,
   ExternalLink,
   Trash2,
   Share2,
   Copy,
   ArrowRightLeft,
   Pencil,
-  Link2,
   Lock,
   Globe,
   Plus,
-  ClipboardList,
   Dices,
   Lightbulb,
   Navigation,
 } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { Modal, ModalCloseButton } from './Modal';
-import { FavoriteBurst } from './FavoriteBurst';
 import { Button } from './Button';
 import { useAlert, useConfirm } from './ConfirmDialog';
 import { Restaurant, Visit } from '../types';
@@ -41,6 +37,7 @@ import { useAuth } from '../context/AuthContext';
 import { useReactions } from '../context/ReactionsContext';
 import { parseLocalDate } from '../utils/time';
 import { ReactionBar } from './ReactionBar';
+import { cn } from '../utils/cn';
 
 const DATE_FORMAT: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
 
@@ -75,8 +72,8 @@ export const RestaurantDetailModal: React.FC<Props> = ({
   const { members } = useReactions();
   const confirm = useConfirm();
   const showAlert = useAlert();
-  // Augmenta cada cop que l'usuari marca el favorit, per tornar a disparar les espurnes
-  const [burstKey, setBurstKey] = useState(0);
+  // Augmenta cada cop que l'usuari marca el favorit, per tornar a disparar l'animació de l'estrella
+  const [popKey, setPopKey] = useState(0);
 
   if (!restaurant) return null;
 
@@ -101,55 +98,45 @@ export const RestaurantDetailModal: React.FC<Props> = ({
   };
 
   const link = safeHttpUrl(restaurant.link);
+  // Nota gran de la capçalera: la mitjana de les visites o, si no n'hi ha, la valoració del restaurant
+  const shownRating = avgRating ?? restaurant.rating ?? null;
+  const toggleFavorite = () => {
+    if (!restaurant.favorite) setPopKey((key) => key + 1);
+    onToggleFavorite(restaurant);
+  };
 
   // visitedOn és un dia sense hora (YYYY-MM-DD): s'interpreta en local, no en UTC
   const formatDate = (day?: string) => (day ? parseLocalDate(day).toLocaleDateString('ca', DATE_FORMAT) : null);
 
   return (
-    <Modal label={`Detall de ${restaurant.name}`} onClose={onClose} size="lg" className={onReroll && 'border-beam'}>
+    <Modal label={`Detall de ${restaurant.name}`} onClose={onClose} size="lg">
       {/* Capçalera */}
-      <div className="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-6 pt-4 pb-3 bg-surface/90 backdrop-blur-md border-b border-stone-100">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-6 pt-4 pb-4 bg-surface/95 backdrop-blur-sm border-b border-line">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 mb-1.5 flex-wrap text-xs font-semibold">
-            <span className="px-2.5 py-1 rounded-control bg-accent-soft text-accent-ink">{restaurant.cuisine || 'Restaurant'}</span>
-            {restaurant.priceRange && (
-              <span className="px-2.5 py-1 rounded-control bg-stone-100 text-stone-700">{restaurant.priceRange}</span>
-            )}
-            {visited && (
-              <span className="px-2.5 py-1 rounded-control bg-emerald-50 text-emerald-800">
-                {visitCount === 1 ? '1 visita' : `${visitCount} visites`}
-              </span>
-            )}
-          </div>
-          <h2 className="text-2xl heading text-stone-900">{restaurant.name}</h2>
-          <div className="mt-1 flex items-center gap-3 flex-wrap text-xs text-stone-500">
-            {restaurant.rating != null && (
-              <span className="flex items-center gap-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                <strong className="text-stone-800">{restaurant.rating.toFixed(1)}</strong> valoració
-              </span>
-            )}
-            {avgRating != null && (
-              <span className="flex items-center gap-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                <strong className="text-stone-800">{avgRating.toFixed(1)}</strong> mitjana de les visites
-              </span>
-            )}
-            {restaurant.rating == null && avgRating == null && <span>Sense valorar</span>}
-          </div>
+          <h2 className="text-2xl leading-tight heading text-stone-900">{restaurant.name}</h2>
+          <p className="mt-1 text-sm text-stone-600">
+            {[restaurant.cuisine || 'Restaurant', restaurant.priceRange].filter(Boolean).join(' · ')}
+          </p>
         </div>
         <div className="flex items-center gap-1 -mr-2 shrink-0">
           <button
-            onClick={() => onEdit(restaurant)}
-            className="p-2 rounded-full text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition"
-            title="Editar restaurant"
-            aria-label="Editar restaurant"
+            onClick={toggleFavorite}
+            aria-pressed={!!restaurant.favorite}
+            className={cn(
+              'p-2 rounded-soft transition-colors',
+              restaurant.favorite ? 'text-amber-500' : 'text-stone-500 hover:text-amber-500 hover:bg-stone-100',
+            )}
+            title={restaurant.favorite ? 'Treure de favorits' : 'Afegir a favorits'}
+            aria-label={restaurant.favorite ? 'Treure de favorits' : 'Afegir a favorits'}
           >
-            <Pencil className="w-5 h-5" />
+            <Star
+              key={`star-${popKey}`}
+              className={cn('w-5 h-5', restaurant.favorite && 'fill-amber-400', restaurant.favorite && popKey > 0 && 'animate-pop')}
+            />
           </button>
           <ModalCloseButton
             aria-label="Tanca"
-            className="p-2 rounded-full text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition"
+            className="p-2 rounded-soft bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200 transition-colors"
           >
             <X className="w-5 h-5" />
           </ModalCloseButton>
@@ -157,11 +144,14 @@ export const RestaurantDetailModal: React.FC<Props> = ({
       </div>
 
       {/* Content */}
-      <div className="p-5 sm:p-6 space-y-4">
+      <div className="p-5 sm:p-6 space-y-5">
         {onReroll && (
           // La key torna a reproduir l'entrada cada vegada que el dau tria un altre restaurant
-          <div key={restaurant.id} className="flex items-center justify-between gap-3 animate-scale-in">
-            <p className="flex items-center gap-2 text-sm font-bold text-accent">
+          <div
+            key={restaurant.id}
+            className="flex items-center justify-between gap-3 p-3 rounded-inner bg-accent-soft ring-thin ring-accent-edge animate-scale-in"
+          >
+            <p className="flex items-center gap-2 text-sm font-semibold text-accent-ink">
               <Dices className="w-4 h-4" />
               Avui toca anar aquí!
             </p>
@@ -171,201 +161,144 @@ export const RestaurantDetailModal: React.FC<Props> = ({
             </Button>
           </div>
         )}
-        {/* Notes */}
-        {restaurant.notes ? (
-          <div className="p-4 rounded-inner bg-accent-soft/70">
-            <h3 className="text-xs font-semibold text-accent-ink-strong mb-1">Notes i plats recomanats</h3>
-            <p className="text-sm text-stone-700 leading-relaxed">{restaurant.notes}</p>
-          </div>
-        ) : null}
 
-        {/* Adreça, links i telèfon */}
-        <div className="space-y-2">
-          {restaurant.address && (
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-3.5 rounded-inner bg-stone-50">
-              <div className="flex items-center gap-2.5 text-stone-700 min-w-0">
-                <MapPin className="w-4 h-4 text-accent flex-shrink-0" />
-                <span className="text-sm font-medium">{restaurant.address}</span>
+        {/* Valoració */}
+        <div className="flex items-center gap-3">
+          {shownRating != null ? (
+            <>
+              <span className="text-[32px] leading-none heading text-stone-900 tabular-nums">{shownRating.toFixed(1)}</span>
+              <div className="space-y-1">
+                <span className="flex gap-0.5" role="img" aria-label={`${shownRating.toFixed(1)} de 5`}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star key={n} className={cn('w-3.5 h-3.5 text-amber-500', n <= Math.round(shownRating) && 'fill-amber-400')} />
+                  ))}
+                </span>
+                <p className="text-[13px] text-stone-600">
+                  {avgRating != null
+                    ? `Mitjana de ${visitCount === 1 ? '1 visita' : `${visitCount} visites`}${last?.visitedOn ? ` · darrera, ${formatDate(last.visitedOn)}` : ''}`
+                    : 'Valoració inicial, encara sense visites puntuades'}
+                </p>
               </div>
-              <div className="flex items-center gap-4 flex-shrink-0 ml-auto">
-                <a
-                  href={directionsUrl(restaurant.name, restaurant.address, restaurant)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-hover"
-                >
-                  <Navigation className="w-3.5 h-3.5" />
-                  <span>Com arribar-hi</span>
-                </a>
-                <a
-                  href={mapsUrl(restaurant.name, restaurant.address)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-hover"
-                >
-                  <span>Mapa</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+            </>
+          ) : (
+            <p className="text-sm text-stone-600">
+              {visited ? `${visitCount === 1 ? '1 visita' : `${visitCount} visites`}, sense valorar` : 'Encara no hi heu anat'}
+            </p>
           )}
+        </div>
 
-          {link && (
-            <div className="flex items-center justify-between p-3.5 rounded-inner bg-stone-50">
-              <div className="flex items-center gap-2.5 text-stone-700 min-w-0">
-                <Link2 className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                <span className="text-sm font-medium truncate">{link}</span>
+        {/* Accions principals */}
+        <div className="flex gap-2">
+          <Button onClick={() => onRegisterVisit(restaurant)} size="lg" className="flex-1">
+            <Plus className="w-4 h-4" />
+            <span>Registrar visita</span>
+          </Button>
+          <Button onClick={() => onEdit(restaurant)} variant="secondary" size="lg">
+            <Pencil className="w-4 h-4" />
+            <span>Editar</span>
+          </Button>
+        </div>
+
+        {/* Adreça i enllaços */}
+        {(restaurant.address || link || isInstagramHandle(restaurant.instagram)) && (
+          <div className="rounded-card ring-thin ring-line divide-y divide-line overflow-hidden">
+            {restaurant.address && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3">
+                <div className="flex items-center gap-3 min-w-0 flex-1 basis-56">
+                  <MapPin className="w-4 h-4 text-stone-500 shrink-0" />
+                  <span className="text-sm text-stone-900">{restaurant.address}</span>
+                </div>
+                <div className="flex items-center gap-4 shrink-0 ml-7 sm:ml-auto">
+                  <a
+                    href={directionsUrl(restaurant.name, restaurant.address, restaurant)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:text-accent-hover"
+                  >
+                    <Navigation className="w-3.5 h-3.5" />
+                    <span>Com arribar-hi</span>
+                  </a>
+                  <a
+                    href={mapsUrl(restaurant.name, restaurant.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:text-accent-hover"
+                  >
+                    <span>Mapa</span>
+                  </a>
+                </div>
               </div>
+            )}
+            {link && (
               <a
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-hover flex-shrink-0"
+                className="flex items-center gap-3 px-4 py-3 text-sm text-stone-900 hover:bg-stone-50 transition-colors"
               >
-                <span>Obrir</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <Globe className="w-4 h-4 text-stone-500 shrink-0" />
+                <span className="flex-1 min-w-0 truncate">{link.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                <ExternalLink className="w-4 h-4 text-stone-500 shrink-0" />
               </a>
-            </div>
-          )}
-
-          {isInstagramHandle(restaurant.instagram) && (
-            <div className="flex items-center justify-between p-3.5 rounded-inner bg-stone-50">
-              <div className="flex items-center gap-2.5 text-stone-700">
-                <InstagramIcon className="w-4 h-4 text-pink-500 flex-shrink-0" />
-                <span className="text-sm font-medium">@{restaurant.instagram}</span>
-              </div>
+            )}
+            {isInstagramHandle(restaurant.instagram) && (
               <a
                 href={instagramUrl(restaurant.instagram)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-hover flex-shrink-0"
+                className="flex items-center gap-3 px-4 py-3 text-sm text-stone-900 hover:bg-stone-50 transition-colors"
               >
-                <span>Obrir</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <InstagramIcon className="w-4 h-4 text-stone-500 shrink-0" />
+                <span className="flex-1 min-w-0 truncate">@{restaurant.instagram}</span>
+                <ExternalLink className="w-4 h-4 text-stone-500 shrink-0" />
               </a>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
+
+        {/* Notes */}
+        {restaurant.notes && (
+          <div>
+            <h3 className="mb-1.5 text-[13px] font-semibold text-stone-600">Notes i plats recomanats</h3>
+            <p className="text-[15px] text-stone-900 leading-relaxed">{restaurant.notes}</p>
+          </div>
+        )}
 
         <ReactionBar target={{ type: 'restaurant', id: restaurant.id }} />
 
         {/* Origen: convertit des d'un desitjat */}
         {restaurant.wishFulfilledAt && (
-          <p className="flex items-start gap-1.5 text-sm text-violet-900 bg-violet-50 px-3 py-2 rounded-inner">
-            <Lightbulb className="w-4 h-4 shrink-0 mt-px text-violet-700" />
+          <p className="flex items-center gap-1.5 text-[13px] text-stone-600">
+            <Lightbulb className="w-4 h-4 shrink-0 text-violet-700" />
             <span>Era a la llista de desitjats</span>
           </p>
         )}
 
-        {/* Metadades */}
-        <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-          <span>
-            Afegit per: <strong className="text-stone-600">{restaurant.createdByName || 'Membre del grup'}</strong>
-          </span>
-          {restaurant.createdAt && (
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3 h-3" />
-              {new Date(restaurant.createdAt).toLocaleDateString('ca', DATE_FORMAT)}
-            </span>
-          )}
-        </div>
-
-        {/* Accions principals */}
-        <div className="pt-3 grid grid-cols-2 gap-2">
-          <button
-            onClick={() => onRegisterVisit(restaurant)}
-            className="py-3 px-3 rounded-control text-sm font-semibold flex items-center justify-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700 shadow-raised shadow-emerald-600/20 active:scale-[0.96] transition-[background-color,transform]"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Registrar visita</span>
-          </button>
-
-          <button
-            onClick={() => {
-              if (!restaurant.favorite) setBurstKey((key) => key + 1);
-              onToggleFavorite(restaurant);
-            }}
-            className={`relative py-3 px-3 rounded-control text-sm font-semibold flex items-center justify-center gap-1.5 active:scale-[0.96] transition-[background-color,transform] ${
-              restaurant.favorite
-                ? 'bg-amber-100 text-amber-800 ring-thin ring-amber-500/40'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-            }`}
-          >
-            <span className="relative">
-              <Star
-                key={`star-${burstKey}`}
-                className={`w-4 h-4 ${restaurant.favorite ? 'fill-amber-500 text-amber-500' : ''} ${restaurant.favorite && burstKey > 0 ? 'animate-pop' : ''}`}
-              />
-              {burstKey > 0 && <FavoriteBurst key={`burst-${burstKey}`} />}
-            </span>
-            <span>{restaurant.favorite ? 'Als favorits' : 'Afegir a favorits'}</span>
-          </button>
-        </div>
-
         {(onCopyToGroup || onMoveToGroup) && (
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-wrap gap-2">
             {onCopyToGroup && (
-              <button
-                onClick={() => onCopyToGroup(restaurant)}
-                className="py-3 px-3 rounded-control text-sm font-semibold flex items-center justify-center gap-1.5 bg-stone-100 text-stone-700 hover:bg-stone-200 active:scale-[0.96] transition-[background-color,transform]"
-              >
-                <Copy className="w-4 h-4" />
+              <Button onClick={() => onCopyToGroup(restaurant)} variant="secondary" size="sm">
+                <Copy className="w-3.5 h-3.5" />
                 <span>Copiar a un grup</span>
-              </button>
+              </Button>
             )}
             {onMoveToGroup && (
-              <button
-                onClick={() => onMoveToGroup(restaurant)}
-                className="py-3 px-3 rounded-control text-sm font-semibold flex items-center justify-center gap-1.5 bg-stone-100 text-stone-700 hover:bg-stone-200 active:scale-[0.96] transition-[background-color,transform]"
-              >
-                <ArrowRightLeft className="w-4 h-4" />
+              <Button onClick={() => onMoveToGroup(restaurant)} variant="secondary" size="sm">
+                <ArrowRightLeft className="w-3.5 h-3.5" />
                 <span>Moure a un grup</span>
-              </button>
+              </Button>
             )}
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-2">
-          <button
-            onClick={handleShare}
-            className="flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 transition"
-          >
-            <Share2 className="w-4 h-4" />
-            <span>Compartir</span>
-          </button>
-
-          <button
-            onClick={async () => {
-              if (
-                await confirm({
-                  message: 'Vols eliminar aquest restaurant?',
-                  details: "També s'esborraran totes les seves visites.",
-                  confirmLabel: 'Eliminar',
-                  destructive: true,
-                })
-              ) {
-                onDelete(restaurant.id);
-                onClose();
-              }
-            }}
-            className="flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700 transition"
-          >
-            <Trash2 className="w-4 h-4" />
-            <span>Eliminar</span>
-          </button>
-        </div>
-
         {/* Historial de visites */}
         {visitCount > 0 && (
-          <div className="pt-2 border-t border-stone-100">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                <ClipboardList className="w-3.5 h-3.5 text-emerald-600" />
-                Visites ({visitCount})
-              </h3>
-              {last?.visitedOn && <span className="text-xs text-stone-500">Darrera: {formatDate(last.visitedOn)}</span>}
+          <div>
+            <div className="flex items-baseline justify-between">
+              <h3 className="text-[13px] font-semibold text-stone-600">Visites</h3>
+              <span className="text-[13px] text-stone-500">{visitCount}</span>
             </div>
-            <div className="space-y-2">
+            <div className="divide-y divide-line">
               {restaurant.visits.map((v) => {
                 const canEdit = canEditVisit(v, uid, activeGroup?.memberUids ?? []);
                 const attendeeNames = v.attendeeIds
@@ -374,34 +307,34 @@ export const RestaurantDetailModal: React.FC<Props> = ({
                   .join(', ');
 
                 return (
-                  <div key={v.id} className="p-3.5 rounded-inner bg-stone-50 space-y-1.5">
+                  <div key={v.id} className="py-3 space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-stone-700">
+                      <div className="flex items-center gap-x-3 gap-y-1 flex-wrap">
+                        <span className="text-sm font-medium text-stone-900">
                           {v.visitedOn ? formatDate(v.visitedOn) : 'Data desconeguda'}
                         </span>
                         {v.rating != null && v.rating > 0 && (
-                          <span className="flex items-center gap-0.5 text-xs text-amber-600 font-bold">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          <span className="flex items-center gap-1 text-sm font-semibold text-stone-900 tabular-nums">
+                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
                             {v.rating}
                           </span>
                         )}
                         {!v.shared && (
-                          <span className="flex items-center gap-0.5 text-xs text-stone-500 font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-stone-500">
                             <Lock className="w-3 h-3" /> Privada
                           </span>
                         )}
                         {v.shared && restaurant.groupId && (
-                          <span className="flex items-center gap-0.5 text-xs text-emerald-600 font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-stone-500">
                             <Globe className="w-3 h-3" /> Grupal
                           </span>
                         )}
                       </div>
                       {canEdit && (
-                        <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <div className="flex items-center gap-0.5 -mr-1.5 -mt-1 shrink-0">
                           <button
                             onClick={() => onRegisterVisit(restaurant, v)}
-                            className="text-xs font-bold text-stone-500 hover:text-stone-800 transition"
+                            className="p-1.5 rounded-soft text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
                             title="Editar visita"
                             aria-label="Editar visita"
                           >
@@ -415,7 +348,7 @@ export const RestaurantDetailModal: React.FC<Props> = ({
                                 onDeleteVisit(v.id);
                               }
                             }}
-                            className="text-xs font-bold text-red-400 hover:text-red-600 transition"
+                            className="p-1.5 rounded-soft text-stone-500 hover:text-red-600 hover:bg-red-50 transition-colors"
                             title="Eliminar visita"
                             aria-label="Eliminar visita"
                           >
@@ -424,26 +357,64 @@ export const RestaurantDetailModal: React.FC<Props> = ({
                         </div>
                       )}
                     </div>
-                    {v.notes && <p className="text-xs text-stone-600 leading-relaxed">{v.notes}</p>}
+                    {v.notes && <p className="text-[13px] text-stone-600 leading-relaxed">{v.notes}</p>}
+                    {(v.createdByName || attendeeNames) && (
+                      <div className="text-xs text-stone-500 flex flex-wrap gap-x-3 gap-y-0.5">
+                        {v.createdByName && (
+                          <span>
+                            Per <strong className="font-medium text-stone-600">{v.createdByName}</strong>
+                          </span>
+                        )}
+                        {attendeeNames && (
+                          <span>
+                            Amb <strong className="font-medium text-stone-600">{attendeeNames}</strong>
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <ReactionBar target={{ type: 'visit', id: v.id }} className="pt-1" />
-                    <div className="text-xs text-stone-500 flex flex-wrap gap-x-3 gap-y-0.5">
-                      {v.createdByName && (
-                        <span>
-                          Per: <strong className="text-stone-500">{v.createdByName}</strong>
-                        </span>
-                      )}
-                      {attendeeNames && (
-                        <span>
-                          Assistents: <strong className="text-stone-500">{attendeeNames}</strong>
-                        </span>
-                      )}
-                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
         )}
+
+        {/* Metadades i accions secundàries */}
+        <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-stone-500">
+          <span>
+            Afegit per <strong className="font-medium text-stone-600">{restaurant.createdByName || 'Membre del grup'}</strong>
+            {restaurant.createdAt && ` · ${new Date(restaurant.createdAt).toLocaleDateString('ca', DATE_FORMAT)}`}
+          </span>
+          <div className="flex items-center gap-1 -mr-2">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-soft font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>Compartir</span>
+            </button>
+            <button
+              onClick={async () => {
+                if (
+                  await confirm({
+                    message: 'Vols eliminar aquest restaurant?',
+                    details: "També s'esborraran totes les seves visites.",
+                    confirmLabel: 'Eliminar',
+                    destructive: true,
+                  })
+                ) {
+                  onDelete(restaurant.id);
+                  onClose();
+                }
+              }}
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-soft font-medium text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Eliminar</span>
+            </button>
+          </div>
+        </div>
       </div>
     </Modal>
   );

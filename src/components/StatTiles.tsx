@@ -27,28 +27,10 @@ export const StatTiles: React.FC<Props> = ({ restaurants, wishlist }) => {
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <StatTile
-        label="Restaurants"
-        value={restaurants.length}
-        trend={addedThisMonth}
-        icon={UtensilsCrossed}
-        iconClassName="bg-accent-soft text-accent"
-      />
-      <StatTile
-        label="Visitats"
-        value={visitedCount}
-        trend={visitedThisMonth}
-        icon={CheckCircle2}
-        iconClassName="bg-emerald-100 text-emerald-600"
-      />
-      <StatTile label="Nota mitjana" value={avgRating} decimals={1} icon={Star} iconClassName="bg-amber-100 text-amber-500" />
-      <StatTile
-        label="Desitjats"
-        value={pendingWishes}
-        trend={wishedThisMonth}
-        icon={Heart}
-        iconClassName="bg-violet-100 text-violet-700"
-      />
+      <StatTile label="Restaurants" value={restaurants.length} trend={addedThisMonth} icon={UtensilsCrossed} iconClassName="text-accent" />
+      <StatTile label="Visitats" value={visitedCount} trend={visitedThisMonth} icon={CheckCircle2} iconClassName="text-emerald-700" />
+      <StatTile label="Nota mitjana" value={avgRating} decimals={1} icon={Star} iconClassName="text-amber-500" />
+      <StatTile label="Desitjats" value={pendingWishes} trend={wishedThisMonth} icon={Heart} iconClassName="text-violet-700" />
     </div>
   );
 };
@@ -69,13 +51,13 @@ const StatTile: React.FC<TileProps> = ({ label, value, decimals = 0, trend, icon
 
   return (
     <div className={cn(CARD, 'p-4 sm:p-5 flex items-center gap-3')}>
-      <div className={cn('size-12 rounded-inner flex items-center justify-center flex-shrink-0', iconClassName)}>
+      <div className={cn('size-10 rounded-tile bg-stone-100 flex items-center justify-center flex-shrink-0', iconClassName)}>
         <Icon className="size-5" />
       </div>
       <div className="min-w-0">
-        <p className="text-3xl heading tabular-nums text-stone-900 leading-none">{value === null ? '—' : shown.toFixed(decimals)}</p>
+        <p className="text-[28px] heading tabular-nums text-stone-900 leading-none">{value === null ? '—' : shown.toFixed(decimals)}</p>
         <p className="text-sm font-medium text-stone-500 mt-1">{label}</p>
-        {!!trend && <p className="text-xs font-bold text-emerald-700 mt-0.5">+{trend} aquest mes</p>}
+        {!!trend && <p className="text-xs font-semibold text-emerald-700 mt-0.5">+{trend} aquest mes</p>}
       </div>
     </div>
   );

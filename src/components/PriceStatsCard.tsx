@@ -17,13 +17,13 @@ export const PriceStatsCard: React.FC<Props> = ({ restaurants }) => {
   if (withPrice === 0) return null;
 
   return (
-    <div className={cn(CARD, 'p-5 sm:p-7 space-y-5')}>
+    <div className={cn(CARD, 'p-5 sm:p-6 space-y-5')}>
       <div className="pb-3 border-b border-stone-100">
         <div className="flex items-center gap-2">
-          <span className="size-9 rounded-inner bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <span className="size-9 rounded-tile bg-stone-100 text-emerald-700 flex items-center justify-center">
             <BadgeEuro className="w-4 h-4" />
           </span>
-          <h3 className="text-lg heading text-stone-900">Preu i valoració</h3>
+          <h3 className="text-base heading text-stone-900">Preu i valoració</h3>
         </div>
         <p className="text-xs text-stone-500 mt-0.5">
           {withPrice === 1 ? '1 restaurant' : `${withPrice} restaurants`} amb preu, i la nota mitjana de cada franja.
@@ -31,7 +31,7 @@ export const PriceStatsCard: React.FC<Props> = ({ restaurants }) => {
       </div>
 
       {bestValue && (
-        <div className="p-4 rounded-card bg-emerald-50 flex items-center gap-3">
+        <div className="p-4 rounded-inner bg-stone-50 flex items-center gap-3">
           <ThumbsUp className="w-5 h-5 text-emerald-600 shrink-0" />
           <div>
             <div className="text-xs font-semibold text-emerald-900">Millor qualitat-preu</div>
@@ -45,9 +45,9 @@ export const PriceStatsCard: React.FC<Props> = ({ restaurants }) => {
         {rows.map((row) => (
           <li key={row.range} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 text-xs">
             <span className="font-semibold text-stone-700 whitespace-nowrap">{row.range}</span>
-            <div className="h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-brand transition-[width] duration-500"
+                className="h-full rounded-full bg-accent transition-[width] duration-500"
                 style={{ width: `${(row.count / maxCount) * 100}%` }}
               />
             </div>

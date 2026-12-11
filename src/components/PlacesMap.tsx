@@ -53,7 +53,7 @@ const popupContent = (place: MapPlace, openLabel: string, onOpen: (id: string) =
   button.type = 'button';
   button.className = 'block text-left';
   const name = document.createElement('span');
-  name.className = 'block text-sm font-bold text-stone-900';
+  name.className = 'block text-sm font-semibold text-stone-900';
   name.textContent = place.name;
   const details = document.createElement('span');
   details.className = 'block text-xs text-stone-500';
@@ -181,7 +181,7 @@ export const PlacesMap: React.FC<Props> = ({ places, kind, openLabel, onOpen, on
       )}
       <div
         ref={containerRef}
-        className="restaurant-map relative z-0 h-[60vh] min-h-80 rounded-card overflow-hidden shadow-card ring-thin ring-line"
+        className="restaurant-map relative z-0 h-[60vh] min-h-80 rounded-card overflow-hidden ring-thin ring-line"
         aria-label={mapLabel}
       />
     </div>

@@ -26,13 +26,13 @@ export const ActivityChart: React.FC<Props> = ({ restaurants }) => {
   const max = Math.max(1, ...months.map((m) => m.count));
 
   return (
-    <div className={cn(CARD, 'p-5 sm:p-7 space-y-5')}>
+    <div className={cn(CARD, 'p-5 sm:p-6 space-y-5')}>
       <div className="pb-3 border-b border-stone-100">
         <div className="flex items-center gap-2">
-          <span className="size-9 rounded-inner bg-accent-soft text-accent flex items-center justify-center">
+          <span className="size-9 rounded-tile bg-stone-100 text-accent flex items-center justify-center">
             <CalendarDays className="w-4 h-4" />
           </span>
-          <h3 className="text-lg heading text-stone-900">Activitat</h3>
+          <h3 className="text-base heading text-stone-900">Activitat</h3>
         </div>
         <p className="text-xs text-stone-500 mt-0.5">{total === 1 ? '1 visita' : `${total} visites`} els darrers 12 mesos.</p>
       </div>
@@ -45,12 +45,12 @@ export const ActivityChart: React.FC<Props> = ({ restaurants }) => {
             className="flex h-full flex-col items-center justify-end gap-1"
             title={`${monthLabel(month)}: ${count}`}
           >
-            <span className={cn('text-[0.65rem] font-bold tabular-nums text-stone-600', count === 0 && 'invisible')}>{count}</span>
+            <span className={cn('text-[0.65rem] font-semibold tabular-nums text-stone-600', count === 0 && 'invisible')}>{count}</span>
             <div className="flex w-full min-h-0 flex-1 items-end justify-center">
               <div
                 className={cn(
                   'w-full max-w-5 rounded-t-lg rounded-b-sm transition-[height] duration-500',
-                  count > 0 ? 'bg-brand' : 'bg-stone-100',
+                  count > 0 ? 'bg-accent' : 'bg-stone-100',
                 )}
                 style={{ height: count > 0 ? `${(count / max) * 100}%` : '0.375rem' }}
               />
@@ -68,7 +68,7 @@ export const ActivityChart: React.FC<Props> = ({ restaurants }) => {
           </div>
           <div className="text-xl heading text-stone-900 tabular-nums">{lastVisitText(days)}</div>
         </div>
-        <div className="p-4 rounded-card bg-amber-50">
+        <div className="p-4 rounded-inner bg-stone-50">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900 mb-1">
             <Flame className="w-4 h-4 text-amber-600" />
             <span>Ratxa</span>

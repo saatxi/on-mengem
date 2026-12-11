@@ -52,7 +52,7 @@ const ReactionBarView: React.FC<Props> = ({ target, className }) => {
           role="group"
           aria-label="Tria una reacció"
           onKeyDown={(e) => e.key === 'Escape' && setPicking(false)}
-          className="inline-flex items-center gap-0.5 p-0.5 rounded-control bg-surface ring-thin ring-line shadow-card"
+          className="inline-flex items-center gap-0.5 p-0.5 rounded-control bg-surface ring-thin ring-line shadow-popover"
         >
           {REACTION_EMOJIS.map(({ emoji, label }) => (
             <button

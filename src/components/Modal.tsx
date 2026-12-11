@@ -8,7 +8,7 @@ interface Props {
   onClose: () => void;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
-  /** Classes extra del panell (p. ex. border-beam per destacar-lo). */
+  /** Classes extra del panell. */
   className?: string;
   /** Al mòbil ocupa tota la pantalla en lloc de ser un full que puja des de baix. */
   fullScreenOnMobile?: boolean;
@@ -178,8 +178,8 @@ export const Modal: React.FC<Props> = ({ label, onClose, children, size = 'md', 
           'relative w-full flex flex-col overflow-y-auto overscroll-contain bg-surface shadow-modal outline-hidden',
           fullScreenOnMobile
             ? 'h-dvh max-h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:h-auto'
-            : 'max-h-[calc(100dvh-1.5rem)] rounded-t-card pb-[env(safe-area-inset-bottom)]',
-          'sm:max-h-[calc(100dvh-2rem)] sm:rounded-[calc(var(--radius-card)+0.5rem)] sm:pb-0 sm:ring-thin sm:ring-card-edge',
+            : 'max-h-[calc(100dvh-1.5rem)] rounded-t-[calc(var(--radius-card)+0.25rem)] pb-[env(safe-area-inset-bottom)]',
+          'sm:max-h-[calc(100dvh-2rem)] sm:rounded-card sm:pb-0 sm:ring-thin sm:ring-card-edge',
           closing
             ? cn(fullScreenOnMobile ? 'animate-fade-out' : 'animate-slide-down', 'sm:animate-scale-out')
             : cn(fullScreenOnMobile ? 'animate-fade-in' : 'animate-slide-up', 'sm:animate-scale-in'),
@@ -188,7 +188,7 @@ export const Modal: React.FC<Props> = ({ label, onClose, children, size = 'md', 
         )}
       >
         {!fullScreenOnMobile && (
-          <div aria-hidden="true" className="sm:hidden mx-auto mt-2 -mb-1 h-1.5 w-10 shrink-0 rounded-full bg-stone-300" />
+          <div aria-hidden="true" className="sm:hidden mx-auto mt-2 -mb-1 h-1 w-9 shrink-0 rounded-full bg-stone-300" />
         )}
         <ModalCloseContext.Provider value={startClosing}>{children}</ModalCloseContext.Provider>
       </div>
@@ -212,11 +212,11 @@ interface HeaderProps {
 
 // Capçalera comuna dels diàlegs: es queda fixa a dalt quan el contingut es desplaça
 export const ModalHeader: React.FC<HeaderProps> = ({ title, subtitle, icon: Icon, iconClassName }) => (
-  <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 sm:px-6 py-4 bg-surface/90 backdrop-blur-md border-b border-stone-100">
+  <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 sm:px-6 py-4 bg-surface/95 backdrop-blur-sm border-b border-line">
     <div className="flex items-center gap-3 min-w-0">
       {Icon && (
-        <span className={cn('size-11 shrink-0 rounded-inner flex items-center justify-center bg-accent-soft text-accent', iconClassName)}>
-          <Icon className="size-5" />
+        <span className={cn('size-9 shrink-0 rounded-tile flex items-center justify-center bg-stone-100 text-stone-700', iconClassName)}>
+          <Icon className="size-4.5" />
         </span>
       )}
       <div className="min-w-0">
@@ -226,7 +226,7 @@ export const ModalHeader: React.FC<HeaderProps> = ({ title, subtitle, icon: Icon
     </div>
     <ModalCloseButton
       aria-label="Tanca"
-      className="p-2 -mr-2 rounded-full bg-stone-100 text-stone-500 hover:text-stone-900 hover:bg-stone-200 active:scale-[0.96] transition-[background-color,color,transform]"
+      className="p-2 -mr-2 rounded-soft bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200 active:scale-[0.96] transition-[background-color,color,transform]"
     >
       <X className="size-5" />
     </ModalCloseButton>

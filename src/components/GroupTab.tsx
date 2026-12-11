@@ -50,7 +50,7 @@ export const GroupTab: React.FC<Props> = ({ group, onJoinGroup, onCreateGroup })
           <div className="w-full md:w-80 shrink-0 p-4 rounded-card bg-accent-soft">
             <p className="text-sm font-semibold text-accent-ink-strong mb-2">Codi d'invitació</p>
             <div className="flex items-center gap-2">
-              <span className="flex-1 px-3 py-2 rounded-inner bg-surface font-mono text-xl font-bold tracking-[0.3em] text-stone-900 text-center shadow-card">
+              <span className="flex-1 px-3 py-2 rounded-inner bg-surface font-mono text-xl font-semibold tracking-[0.3em] text-stone-900 text-center ring-thin ring-line">
                 {group.code}
               </span>
               <Button onClick={copyCode} size="lg" className="px-4">

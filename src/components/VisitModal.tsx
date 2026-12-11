@@ -86,7 +86,7 @@ export const VisitModal: React.FC<Props> = ({ restaurant, visit, onClose, onSave
         title={isEditing ? 'Editar visita' : 'Registrar visita'}
         subtitle={restaurant.name}
         icon={CalendarCheck}
-        iconClassName="bg-emerald-100 text-emerald-600"
+        iconClassName="text-emerald-700"
       />
 
       <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5">
@@ -197,14 +197,14 @@ export const VisitModal: React.FC<Props> = ({ restaurant, visit, onClose, onSave
             <div
               role="group"
               aria-labelledby="visit-visibility-label"
-              className="flex gap-1 p-1 rounded-control bg-stone-100 text-xs font-semibold"
+              className="flex gap-1 p-0.75 rounded-control bg-stone-100 text-xs font-medium"
             >
               <button
                 type="button"
                 onClick={() => setShared(true)}
                 aria-pressed={shared}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-control transition-colors ${
-                  shared ? 'bg-emerald-600 text-white shadow-raised shadow-emerald-600/20' : 'text-stone-600 hover:text-stone-900'
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-soft transition-colors ${
+                  shared ? 'bg-surface text-stone-900 font-semibold ring-thin ring-line' : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
                 <Globe className="w-3.5 h-3.5" />
@@ -214,8 +214,8 @@ export const VisitModal: React.FC<Props> = ({ restaurant, visit, onClose, onSave
                 type="button"
                 onClick={() => setShared(false)}
                 aria-pressed={!shared}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-control transition-colors ${
-                  !shared ? 'bg-inverse text-on-inverse shadow-raised' : 'text-stone-600 hover:text-stone-900'
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-soft transition-colors ${
+                  !shared ? 'bg-surface text-stone-900 font-semibold ring-thin ring-line' : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
                 <Lock className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export const VisitModal: React.FC<Props> = ({ restaurant, visit, onClose, onSave
           <Button type="button" onClick={onClose} variant="secondary" size="lg" className="flex-1">
             Cancel·lar
           </Button>
-          <Button type="submit" disabled={isSubmitting} variant="success" size="lg" className="flex-1">
+          <Button type="submit" disabled={isSubmitting} variant="primary" size="lg" className="flex-1">
             {isSubmitting ? 'Guardant...' : isEditing ? 'Desar canvis' : 'Registrar visita'}
           </Button>
         </div>

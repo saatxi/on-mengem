@@ -22,13 +22,13 @@ export const AreaStatsCard: React.FC<Props> = ({ restaurants }) => {
   const withArea = rows.reduce((sum, row) => sum + row.total, 0);
 
   return (
-    <div className={cn(CARD, 'p-5 sm:p-7 space-y-5')}>
+    <div className={cn(CARD, 'p-5 sm:p-6 space-y-5')}>
       <div className="pb-3 border-b border-stone-100">
         <div className="flex items-center gap-2">
-          <span className="size-9 rounded-inner bg-sky-100 text-sky-700 flex items-center justify-center">
+          <span className="size-9 rounded-tile bg-stone-100 text-sky-700 flex items-center justify-center">
             <MapPin className="w-4 h-4" />
           </span>
-          <h3 className="text-lg heading text-stone-900">Zones</h3>
+          <h3 className="text-base heading text-stone-900">Zones</h3>
         </div>
         <p className="text-xs text-stone-500 mt-0.5">
           Visites de cada zona, de {withArea === 1 ? '1 restaurant' : `${withArea} restaurants`} amb zona, i la nota mitjana.
@@ -42,9 +42,9 @@ export const AreaStatsCard: React.FC<Props> = ({ restaurants }) => {
             <span className="font-semibold text-stone-700 truncate" title={row.area}>
               {row.area}
             </span>
-            <div className="h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-brand transition-[width] duration-500"
+                className="h-full rounded-full bg-accent transition-[width] duration-500"
                 style={{ width: `${(row.visits / maxVisits) * 100}%` }}
               />
             </div>

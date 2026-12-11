@@ -29,11 +29,11 @@ type AlertConfig = {
 
 const ALERT_CONFIG: Record<Alert['type'], AlertConfig> = {
   restaurant_added: { icon: UtensilsCrossed, iconBg: 'bg-accent-soft', iconColor: 'text-accent', filter: 'restaurants' },
-  wishlist_added: { icon: Sparkles, iconBg: 'bg-violet-100', iconColor: 'text-violet-700', filter: 'wishlist' },
-  group_joined: { icon: Users, iconBg: 'bg-sky-100', iconColor: 'text-sky-700', filter: 'group' },
-  restaurant_reviewed: { icon: Star, iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', filter: 'visits' },
-  group_left: { icon: UserMinus, iconBg: 'bg-red-50', iconColor: 'text-red-700', filter: 'group' },
-  owner_changed: { icon: Crown, iconBg: 'bg-amber-100', iconColor: 'text-amber-800', filter: 'group' },
+  wishlist_added: { icon: Sparkles, iconBg: 'bg-stone-100', iconColor: 'text-violet-700', filter: 'wishlist' },
+  group_joined: { icon: Users, iconBg: 'bg-stone-100', iconColor: 'text-sky-700', filter: 'group' },
+  restaurant_reviewed: { icon: Star, iconBg: 'bg-stone-100', iconColor: 'text-emerald-700', filter: 'visits' },
+  group_left: { icon: UserMinus, iconBg: 'bg-stone-100', iconColor: 'text-red-700', filter: 'group' },
+  owner_changed: { icon: Crown, iconBg: 'bg-stone-100', iconColor: 'text-amber-800', filter: 'group' },
 };
 
 const configFor = (alert: Alert) => ALERT_CONFIG[alert.type] ?? ALERT_CONFIG.restaurant_added;
@@ -100,7 +100,7 @@ export const AlertsFeed: React.FC<Props> = ({ alerts, restaurants, wishlist, onS
           ) : (
             sections.map((section) => (
               <section key={section.label} className="space-y-2">
-                <h3 className="text-xs font-bold text-stone-500 pt-1">{section.label}</h3>
+                <h3 className="text-xs font-semibold text-stone-500 pt-1">{section.label}</h3>
                 <div className="space-y-3">
                   {section.alerts.map((alert) => {
                     const { restaurantId } = alert;
@@ -137,12 +137,12 @@ const AlertRow: React.FC<RowProps> = ({ alert, onOpen, reactionTarget }) => {
   const Icon = config.icon;
   const content = (
     <>
-      <div className={`size-9 rounded-inner ${config.iconBg} flex items-center justify-center flex-shrink-0`}>
+      <div className={`size-9 rounded-tile ${config.iconBg} flex items-center justify-center flex-shrink-0`}>
         <Icon className={`size-4 ${config.iconColor}`} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2 mb-0.5">
-          <h4 className="text-sm font-bold text-stone-900">{alert.title}</h4>
+          <h4 className="text-sm font-semibold text-stone-900">{alert.title}</h4>
           <span className="text-xs text-stone-500 whitespace-nowrap flex-shrink-0">{timeAgo(alert.createdAt)}</span>
         </div>
         <p className="text-xs text-stone-600 leading-relaxed">{alert.message}</p>

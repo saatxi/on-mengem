@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookmarkPlus, CalendarCheck, Check, Dices, Plus, Sparkles, Star, Users, Utensils, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookmarkPlus, CalendarCheck, Check, Dices, Lightbulb, Plus, Star, Users, Utensils, X } from 'lucide-react';
 import { Modal, ModalCloseButton } from './Modal';
 import { Button } from './Button';
-import { CuisineTile } from './CuisineTile';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../utils/cn';
 
@@ -24,10 +23,11 @@ const Desktop: React.FC<{ children: React.ReactNode }> = ({ children }) => <span
 // Arrossegament mínim (px) perquè un lliscament canviï de diapositiva
 const SWIPE_THRESHOLD = 50;
 
-const ART_FRAME = 'relative h-44 sm:h-48 rounded-card overflow-hidden flex items-center justify-center';
-const ART_ICON = 'size-16 rounded-card flex items-center justify-center shadow-card';
+const ART_FRAME = 'relative h-44 sm:h-48 rounded-card bg-stone-100 overflow-hidden flex items-center justify-center';
+const ART_CARD = 'rounded-card bg-surface ring-thin ring-line shadow-float';
+const ART_ICON = 'size-14 rounded-card bg-surface ring-thin ring-line flex items-center justify-center text-stone-700';
 const ART_CHIP =
-  'absolute flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-surface text-xs font-semibold text-stone-800 shadow-card';
+  'absolute flex items-center gap-1.5 px-2.5 py-1.5 rounded-control bg-surface ring-thin ring-line text-xs font-medium text-stone-800';
 
 const buildSlides = (nickname?: string): Slide[] => [
   {
@@ -39,13 +39,10 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-brand')}>
-        <div className={cn(ART_ICON, 'size-20 bg-surface text-accent -rotate-6')}>
-          <Utensils className="size-9" />
+      <div className={ART_FRAME}>
+        <div className="size-16 rounded-card bg-accent text-on-accent flex items-center justify-center shadow-float">
+          <Utensils className="size-8" />
         </div>
-        <CuisineTile cuisine="Italiana" className="absolute top-6 left-[14%] rotate-[-10deg] shadow-card" />
-        <CuisineTile cuisine="Japonesa" className="absolute bottom-6 right-[14%] rotate-[8deg] shadow-card" />
-        <CuisineTile cuisine="Catalana" className="absolute top-8 right-[20%] size-10 text-xl rotate-[12deg] shadow-card" />
       </div>
     ),
   },
@@ -59,25 +56,24 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-accent-soft')}>
-        <div className="w-60 rounded-card bg-surface p-4 shadow-card space-y-3 rotate-[-2deg]">
-          <div className="flex items-center gap-3">
-            <CuisineTile cuisine="Catalana" className="size-10 text-xl" />
+      <div className={ART_FRAME}>
+        <div className={cn(ART_CARD, 'w-60 p-4 space-y-2.5')}>
+          <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <p className="heading text-stone-900">Can Pere</p>
-              <p className="text-xs text-stone-500">Catalana · 20-30 €</p>
+              <p className="text-xs text-stone-600">Catalana · 20-30 €</p>
             </div>
-            <Star className="size-5 fill-amber-400 text-amber-500" />
+            <Star className="size-4.5 fill-amber-400 text-amber-500" />
           </div>
-          <div className="flex gap-1.5 text-xs">
-            <span className="flex items-center gap-1 px-2.5 py-1 rounded-control bg-amber-50 text-amber-900">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="flex items-center gap-1 font-semibold text-stone-900">
               <Star className="size-3.5 fill-amber-400 text-amber-500" />
-              <strong>4.5</strong>
+              4,5
             </span>
-            <span className="px-2.5 py-1 rounded-control bg-accent-soft font-semibold text-accent-ink">Per anar</span>
+            <span className="px-2 py-0.5 rounded-soft bg-accent-soft font-medium text-accent-ink">Per anar</span>
           </div>
         </div>
-        <span className="absolute bottom-5 right-[12%] size-11 rounded-full bg-brand text-white flex items-center justify-center shadow-float shadow-accent/30">
+        <span className="absolute bottom-5 right-[12%] size-11 rounded-inner bg-accent text-on-accent flex items-center justify-center shadow-float">
           <Plus className="size-5" />
         </span>
       </div>
@@ -92,17 +88,17 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-emerald-50')}>
-        <div className={cn(ART_ICON, 'bg-surface text-emerald-700')}>
-          <CalendarCheck className="size-8" />
+      <div className={ART_FRAME}>
+        <div className={ART_ICON}>
+          <CalendarCheck className="size-7" />
         </div>
-        <span className={cn(ART_CHIP, 'top-7 left-[12%] text-emerald-800')}>
+        <span className={cn(ART_CHIP, 'top-7 left-[12%] text-emerald-700')}>
           <Check className="size-3.5" /> 3 visites
         </span>
         <span className={cn(ART_CHIP, 'bottom-7 right-[10%]')}>
           <Star className="size-3.5 fill-amber-400 text-amber-500" /> 4,7 de mitjana
         </span>
-        <span className="absolute top-8 right-[14%] flex items-center gap-1 px-3 py-1.5 rounded-control bg-emerald-600 text-white text-xs font-bold shadow-card">
+        <span className={cn(ART_CHIP, 'top-9 right-[14%]')}>
           <Plus className="size-3.5" /> Visita
         </span>
       </div>
@@ -118,16 +114,16 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-violet-50')}>
-        <div className={cn(ART_ICON, 'bg-surface text-violet-700')}>
-          <BookmarkPlus className="size-8" />
+      <div className={ART_FRAME}>
+        <div className={cn(ART_ICON, 'text-violet-700')}>
+          <BookmarkPlus className="size-7" />
         </div>
-        <span className={cn(ART_CHIP, 'top-7 left-[10%]')}>💡 Recomanat per la Laia</span>
-        <span className="absolute bottom-8 left-[16%] px-3 py-1.5 rounded-control bg-sky-50 text-sky-800 text-xs font-semibold shadow-card">
-          Planificat
+        <span className={cn(ART_CHIP, 'top-7 left-[10%]')}>
+          <Lightbulb className="size-3.5 text-violet-700" /> Recomanat per la Laia
         </span>
-        <span className="absolute top-12 right-[12%] px-3 py-1.5 rounded-control bg-emerald-50 text-emerald-800 text-xs font-semibold shadow-card">
-          Hi he anat ✓
+        <span className={cn(ART_CHIP, 'bottom-8 left-[16%] text-sky-800')}>Planificat</span>
+        <span className={cn(ART_CHIP, 'top-14 right-[10%] text-emerald-700')}>
+          <Check className="size-3.5" /> Hi he anat
         </span>
       </div>
     ),
@@ -141,14 +137,14 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-sky-50')}>
-        <div className={cn(ART_ICON, 'bg-surface text-sky-700')}>
-          <Users className="size-8" />
+      <div className={ART_FRAME}>
+        <div className={ART_ICON}>
+          <Users className="size-7" />
         </div>
         <span className={cn(ART_CHIP, 'top-7 left-[10%]')}>
-          <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" /> Sopars de divendres
+          <span className="size-2 rounded-full bg-emerald-600" /> Sopars de divendres
         </span>
-        <span className="absolute bottom-7 right-[12%] px-3 py-1.5 rounded-inner bg-surface font-mono text-base font-bold tracking-[0.3em] text-stone-900 shadow-card">
+        <span className="absolute bottom-7 right-[12%] px-3 py-1.5 rounded-inner bg-surface ring-thin ring-line font-mono text-base font-semibold tracking-[0.3em] text-stone-900">
           TAPES2
         </span>
       </div>
@@ -163,13 +159,15 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-amber-50')}>
-        <div className={cn(ART_ICON, 'bg-surface text-accent rotate-12')}>
-          <Dices className="size-8" />
+      <div className={ART_FRAME}>
+        <div className={cn(ART_ICON, 'text-accent')}>
+          <Dices className="size-7" />
         </div>
-        <span className={cn(ART_CHIP, 'top-7 left-[10%] text-accent font-bold')}>Avui toca anar aquí!</span>
+        <span className={cn(ART_CHIP, 'top-7 left-[10%] bg-accent-soft ring-accent-edge text-accent-ink font-semibold')}>
+          Avui toca anar aquí!
+        </span>
         <span className={cn(ART_CHIP, 'bottom-7 right-[10%]')}>
-          <strong className="text-base tabular-nums">47</strong> restaurants
+          <strong className="text-sm font-semibold tabular-nums">47</strong> restaurants
         </span>
       </div>
     ),
@@ -183,9 +181,9 @@ const buildSlides = (nickname?: string): Slide[] => [
       </>
     ),
     art: (
-      <div className={cn(ART_FRAME, 'bg-brand')}>
-        <div className={cn(ART_ICON, 'size-20 bg-surface text-accent')}>
-          <Sparkles className="size-9" />
+      <div className={ART_FRAME}>
+        <div className="size-16 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-float">
+          <Check className="size-8" strokeWidth={2.5} />
         </div>
       </div>
     ),
@@ -226,18 +224,18 @@ export const WelcomeTour: React.FC<Props> = ({ onClose }) => {
       <div className="flex-1 flex flex-col min-h-0">
         {/* Capçalera: progrés i sortir */}
         <div className="flex items-center justify-between px-5 sm:px-6 pt-4">
-          <span className="text-xs font-semibold text-stone-500 tabular-nums">
+          <span className="text-xs font-medium text-stone-500 tabular-nums">
             {index + 1} de {slides.length}
           </span>
           {isLast ? (
             <ModalCloseButton
               aria-label="Tanca"
-              className="p-2 -mr-2 rounded-full text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+              className="p-2 -mr-2 rounded-soft text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
             >
               <X className="size-5" />
             </ModalCloseButton>
           ) : (
-            <ModalCloseButton className="px-3 py-1.5 -mr-2 rounded-control text-sm font-semibold text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors">
+            <ModalCloseButton className="px-3 py-1.5 -mr-2 rounded-control text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors">
               Saltar
             </ModalCloseButton>
           )}
@@ -292,8 +290,8 @@ export const WelcomeTour: React.FC<Props> = ({ onClose }) => {
               >
                 <span
                   className={cn(
-                    'block h-2 rounded-full transition-[width,background-color] duration-300',
-                    i === index ? 'w-6 bg-accent' : 'w-2 bg-stone-300 hover:bg-stone-400',
+                    'block h-1.5 rounded-full transition-[width,background-color] duration-300',
+                    i === index ? 'w-5 bg-stone-900' : 'w-1.5 bg-stone-300 hover:bg-stone-400',
                   )}
                 />
               </button>
@@ -306,7 +304,7 @@ export const WelcomeTour: React.FC<Props> = ({ onClose }) => {
                 <ArrowLeft className="size-4" />
               </Button>
             )}
-            <Button variant="brand" onClick={next}>
+            <Button variant="primary" onClick={next}>
               {isLast ? 'Comença' : 'Següent'}
               {!isLast && <ArrowRight className="size-4" />}
             </Button>
