@@ -1,10 +1,7 @@
 @import 'tailwindcss';
 @import './styles/classic.css';
-@import './styles/guia.css';
-@import './styles/neo.css';
-@import './styles/sticker.css';
 
-/* Mecànica compartida per tots els estils: animacions i utilitats. L'aspecte (colors, formes, fonts, ombres) és a src/styles/. */
+/* Mecànica comuna: animacions i utilitats. L'aspecte (colors, formes, fonts, ombres) és a src/styles/. */
 @theme {
   /* Corba de les entrades i de la píndola lliscant: arrenca de pressa i frena suau */
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -132,7 +129,7 @@
   --bottom-nav-h: calc(4rem + env(safe-area-inset-bottom));
 }
 
-/* Tema clar, fosc o del sistema: només decideix color-scheme; cada estil dona els valors amb light-dark() (src/styles/) */
+/* Tema clar, fosc o del sistema: només decideix color-scheme; els valors es donen amb light-dark() (src/styles/) */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
@@ -149,7 +146,7 @@
 
 /*
  * Ombres semàntiques. La forma és la de Tailwind (shadow-md…, amb --tw-shadow-color perquè shadow-accent/25 hi funcioni) i
- * cada estil en regula la intensitat amb --elev-* (0 les deixa a zero i no es veuen).
+ * src/styles/ en regula la intensitat amb --elev-* (0 les deixa a zero i no es veuen).
  */
 @utility shadow-card {
   --tw-shadow: calc(var(--shadow-x-card) * var(--shadow-soft)) calc(1px * var(--elev-card) * var(--shadow-soft))
@@ -203,7 +200,7 @@
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
-/* Gruix de les vores (anell i vora): 1px al Clàssic i més gruixut en estils de contorns marcats */
+/* Gruix de les vores (anell i vora): definit a src/styles/ */
 @utility ring-thin {
   --tw-ring-shadow: 0 0 0 calc(var(--edge-width) + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -213,7 +210,7 @@
   border-width: var(--edge-width);
 }
 
-/* Títols i xifres grans: la lletra, el gruix i l'espaiat els decideix cada estil */
+/* Títols i xifres grans: la lletra, el gruix i l'espaiat són a src/styles/ */
 @utility heading {
   font-family: var(--font-display);
   font-weight: var(--heading-weight);

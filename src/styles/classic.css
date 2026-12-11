@@ -1,10 +1,6 @@
 /*
- * Estil «Clàssic»: l'aspecte original de l'app (taronja, targetes arrodonides, Plus Jakarta Sans).
- *
- * És l'estil per defecte i defineix tot el contracte de tokens que els components fan servir; els altres estils
- * (src/styles/<id>.css) només n'han de redefinir els valors sota `:root[data-style='<id>']`. Els components no saben
- * quin estil hi ha: només fan servir aquests noms (bg-accent, rounded-card, shadow-card, heading…).
- * Per afegir-ne un: un fitxer CSS nou, importar-lo des d'index.css i una entrada a registry.ts.
+ * Aspecte de l'app: defineix tot el contracte de tokens que fan servir els components. Els components no en saben
+ * els valors: només fan servir aquests noms (bg-accent, rounded-card, shadow-card, heading…).
  *
  * Contracte:
  *  - Color de marca: accent, accent-hover, accent-soft (+ -hover i -edge), accent-ink (text sobre accent-soft),

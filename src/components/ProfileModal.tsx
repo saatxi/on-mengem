@@ -5,8 +5,6 @@ import { useAlert, useConfirm } from './ConfirmDialog';
 import { useAuth } from '../context/AuthContext';
 import { quotaErrorMessage } from '../supabase/errors';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
-import { useStyle } from '../context/StyleContext';
-import { isStyleId, STYLES } from '../styles/registry';
 import { cn } from '../utils/cn';
 import { FIELD, LABEL } from '../utils/ui';
 import { Button } from './Button';
@@ -28,7 +26,6 @@ const FOOD_AVATARS = ['🍕', '🍣', '🥘', '🍷', '🌮', '🍔', '🥗', '�
 export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) => {
   const { userProfile, updateProfile, logout, deleteAccount, authUser } = useAuth();
   const { theme, setTheme } = useTheme();
-  const { style, setStyle } = useStyle();
   const [nickname, setNickname] = useState(userProfile?.nickname || '');
   const [avatar, setAvatar] = useState(userProfile?.avatar || '🍕');
   const [isSaving, setIsSaving] = useState(false);
@@ -204,27 +201,6 @@ export const ProfileModal: React.FC<Props> = ({ isOpen, onClose, onOpenTour }) =
               </button>
             ))}
           </div>
-        </div>
-
-        {/* Estil visual (només en aquest navegador) */}
-        <div>
-          <label htmlFor="profile-style" className={LABEL}>
-            Estil
-          </label>
-          <select
-            id="profile-style"
-            value={style}
-            onChange={(e) => {
-              if (isStyleId(e.target.value)) setStyle(e.target.value);
-            }}
-            className={FIELD}
-          >
-            {STYLES.map(({ id, label }) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </select>
         </div>
 
         {/* Guia de benvinguda */}

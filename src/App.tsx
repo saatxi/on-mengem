@@ -1,6 +1,5 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { StyleProvider } from './context/StyleContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { UpdateProvider } from './context/UpdateContext';
 import { DialogProvider } from './components/ConfirmDialog';
@@ -43,16 +42,14 @@ function AppGate() {
 export function App() {
   return (
     <ThemeProvider>
-      <StyleProvider>
-        {/* A l'arrel perquè el Service Worker es registri també a la càrrega i a l'onboarding */}
-        <UpdateProvider>
-          <AuthProvider>
-            <DialogProvider>
-              <AppGate />
-            </DialogProvider>
-          </AuthProvider>
-        </UpdateProvider>
-      </StyleProvider>
+      {/* A l'arrel perquè el Service Worker es registri també a la càrrega i a l'onboarding */}
+      <UpdateProvider>
+        <AuthProvider>
+          <DialogProvider>
+            <AppGate />
+          </DialogProvider>
+        </AuthProvider>
+      </UpdateProvider>
     </ThemeProvider>
   );
 }
