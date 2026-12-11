@@ -15,8 +15,8 @@ export const TabButton: React.FC<Props> = ({ icon: Icon, label, active, onClick 
     onClick={onClick}
     data-active={active}
     className={cn(
-      'relative flex items-center gap-2 px-4 py-2 rounded-control text-sm font-semibold transition-colors whitespace-nowrap',
-      active ? 'text-accent' : 'text-stone-600 hover:text-stone-900',
+      'relative flex items-center gap-2 h-11 text-sm transition-colors whitespace-nowrap',
+      active ? 'text-stone-900 font-semibold' : 'text-stone-600 font-medium hover:text-stone-900',
     )}
   >
     <Icon className="w-4 h-4" />

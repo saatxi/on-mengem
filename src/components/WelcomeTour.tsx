@@ -306,7 +306,7 @@ export const WelcomeTour: React.FC<Props> = ({ onClose }) => {
                 <ArrowLeft className="size-4" />
               </Button>
             )}
-            <Button variant="brand" onClick={next}>
+            <Button variant="primary" onClick={next}>
               {isLast ? 'Comença' : 'Següent'}
               {!isLast && <ArrowRight className="size-4" />}
             </Button>

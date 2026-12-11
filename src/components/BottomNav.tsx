@@ -1,7 +1,6 @@
 import React from 'react';
 import { Utensils, BookmarkPlus, Users, BarChart3, Bell } from 'lucide-react';
 import { cn } from '../utils/cn';
-import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 
 type TabType = 'restaurants' | 'wishlist' | 'group' | 'stats' | 'alerts';
 
@@ -25,36 +24,32 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, isPersonal,
     if (t.id === 'group' || t.id === 'alerts') return !isPersonal;
     return true;
   });
-  const { containerRef, indicatorStyle } = useSlidingIndicator<HTMLElement>(activeTab);
 
   return (
-    <nav
-      ref={containerRef}
-      className="fixed bottom-0 inset-x-0 z-40 flex sm:hidden bg-surface/85 backdrop-blur-xl border-t border-card-edge h-(--bottom-nav-h) pb-[env(safe-area-inset-bottom)]"
-    >
-      {/* Fons de la icona activa, que llisca de pestanya a pestanya */}
-      <span
-        aria-hidden="true"
-        style={indicatorStyle}
-        className="absolute top-0 left-0 rounded-control bg-accent-soft transition-[transform,width,height] duration-300 ease-out-soft"
-      />
+    <nav className="fixed bottom-0 inset-x-0 z-40 flex sm:hidden bg-surface border-t border-line h-(--bottom-nav-h) pb-[env(safe-area-inset-bottom)]">
       {tabs.map(({ id, label, icon: Icon }) => {
         const isActive = activeTab === id;
         return (
           <button
             key={id}
             onClick={() => onTabChange(id)}
-            className="flex-1 flex flex-col items-center justify-center gap-1 transition-transform active:scale-[0.94]"
+            aria-current={isActive ? 'page' : undefined}
+            className={cn(
+              'relative flex-1 flex flex-col items-center justify-center gap-1 transition-colors',
+              isActive ? 'text-accent' : 'text-stone-500 active:text-stone-700',
+            )}
           >
-            <div data-active={isActive} className="relative flex items-center justify-center w-14 h-8 rounded-control">
-              <Icon className={cn('size-5', isActive ? 'text-accent' : 'text-stone-500')} />
+            {/* Marca fina a dalt de la pestanya activa */}
+            {isActive && <span aria-hidden="true" className="absolute -top-px h-0.5 w-7 rounded-full bg-accent" />}
+            <span className="relative flex items-center justify-center">
+              <Icon className="size-5.5" />
               {id === 'alerts' && alertCount > 0 && (
-                <span className="absolute top-0 right-2.5 min-w-[1rem] h-4 rounded-full bg-brand text-on-accent text-[10px] font-bold ring-2 ring-surface flex items-center justify-center px-0.5">
+                <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 rounded-full bg-accent text-on-accent text-[10px] font-semibold ring-2 ring-surface flex items-center justify-center px-1">
                   {alertCount > 9 ? '9+' : alertCount}
                 </span>
               )}
-            </div>
-            <span className={cn('text-xs', isActive ? 'font-bold text-accent' : 'font-medium text-stone-500')}>{label}</span>
+            </span>
+            <span className={cn('text-[11px]', isActive ? 'font-semibold' : 'font-medium')}>{label}</span>
           </button>
         );
       })}

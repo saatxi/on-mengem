@@ -120,7 +120,7 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
           </div>
         )}
 
-        <Button variant="brand" size="lg" onClick={share} className="w-full">
+        <Button variant="primary" size="lg" onClick={share} className="w-full">
           <Share2 className="w-4 h-4" />
           Compartir
         </Button>

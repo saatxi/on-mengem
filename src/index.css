@@ -231,44 +231,6 @@
   }
 }
 
-/*
- * Halo que segueix el cursor per sobre d'una targeta (--spot-x i --spot-y, vegeu trackSpotlight), del to --spot-hue.
- * Només amb ratolí; va per sota del contingut gràcies a isolation.
- */
-@utility spotlight {
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      18rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-      oklch(70% 0.16 var(--spot-hue, 40) / 0.13),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 300ms;
-
-    @supports (color: light-dark(#000, #fff)) {
-      background: radial-gradient(
-        18rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-        light-dark(oklch(70% 0.16 var(--spot-hue, 40) / 0.13), oklch(70% 0.16 var(--spot-hue, 40) / 0.2)),
-        transparent 70%
-      );
-    }
-  }
-
-  @media (hover: hover) {
-    &:hover::before {
-      opacity: 1;
-    }
-  }
-}
-
 /* Els fills entren un darrere l'altre en muntar-se (els vuit primers; la resta, alhora amb el vuitè) */
 @utility stagger {
   & > * {

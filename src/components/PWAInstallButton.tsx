@@ -21,7 +21,7 @@ export const PWAInstallButton: React.FC = () => {
     return (
       <button
         onClick={install}
-        className="flex items-center gap-1.5 rounded-control bg-brand hover:brightness-110 p-2 sm:px-3.5 text-xs font-semibold text-on-accent shadow-raised shadow-accent/30 transition-[filter,transform] active:scale-[0.96]"
+        className="flex items-center gap-1.5 h-10 rounded-control ring-thin ring-line hover:bg-stone-100 px-2.5 sm:px-3 text-xs font-medium text-stone-800 transition-[background-color,transform] active:scale-[0.98]"
         title="Instal·la On mengem? al teu dispositiu"
         aria-label="Instal·lar app"
       >
