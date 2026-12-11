@@ -11,6 +11,8 @@ import { RankingsCard } from './RankingsCard';
 import { SegmentedControl } from './SegmentedControl';
 import { StatTiles } from './StatTiles';
 import { YearInNumbers } from './YearInNumbers';
+import { cn } from '../utils/cn';
+import { CARD } from '../utils/ui';
 
 const STATS_PERIODS: Record<StatsPeriod, string> = { year: 'Aquest any', all: 'Sempre' };
 
@@ -32,26 +34,30 @@ export const StatsTab: React.FC<Props> = ({ restaurants, wishlist, groupName, on
 
   return (
     <div className="space-y-6">
+      <h1 className="text-2xl sm:text-[28px] leading-tight heading text-stone-900">Resum</h1>
       <StatTiles restaurants={restaurants} wishlist={wishlist} />
       {latestVisitYear !== undefined && (
         <button
           onClick={() => setShowYearInNumbers(true)}
-          className="w-full flex items-center gap-4 p-5 rounded-card bg-brand text-on-accent text-left shadow-card hover:shadow-card-hover active:scale-[0.99] transition-[box-shadow,transform]"
+          className={cn(
+            CARD,
+            'w-full flex items-center gap-4 p-4 sm:p-5 text-left hover:ring-stone-300 active:scale-[0.99] transition-[box-shadow,transform]',
+          )}
         >
-          <span className="size-12 shrink-0 rounded-inner bg-white/20 flex items-center justify-center">
+          <span className="size-10 shrink-0 rounded-tile bg-accent-soft text-accent flex items-center justify-center">
             <Sparkles className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-lg heading">El {latestVisitYear} en xifres</span>
-            <span className="block text-sm opacity-90">L'any resumit, a punt per compartir</span>
+            <span className="block heading text-stone-900">El {latestVisitYear} en xifres</span>
+            <span className="block text-sm text-stone-600">L'any resumit, a punt per compartir</span>
           </span>
-          <ChevronRight className="size-5 shrink-0 opacity-80" />
+          <ChevronRight className="size-5 shrink-0 text-stone-500" />
         </button>
       )}
       <ActivityChart restaurants={restaurants} />
 
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold text-stone-600">Rànquings i preferències</h2>
+        <h2 className="text-[15px] heading text-stone-900">Rànquings i preferències</h2>
         <SegmentedControl label="Període" options={STATS_PERIODS} value={period} onChange={setPeriod} tone="page" />
       </div>
       <RankingsCard restaurants={periodRestaurants} allRestaurants={restaurants} onSelect={onSelectRestaurant} />

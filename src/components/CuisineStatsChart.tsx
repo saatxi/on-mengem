@@ -57,7 +57,7 @@ export const CuisineStatsChart: React.FC<Props> = ({ restaurants, groupName, col
     return (
       <div className={cn(CARD, 'p-6 text-center py-10')}>
         <Utensils className="w-10 h-10 text-stone-300 mx-auto mb-2" />
-        <h3 className="text-base font-bold text-stone-900">Encara no hi ha dades de cuina</h3>
+        <h3 className="text-base font-semibold text-stone-900">Encara no hi ha dades de cuina</h3>
         <p className="text-xs text-stone-500 max-w-sm mx-auto mt-1">
           Afegeix restaurants i registra'n les visites per veure quines cuines us agraden més.
         </p>
@@ -66,14 +66,14 @@ export const CuisineStatsChart: React.FC<Props> = ({ restaurants, groupName, col
   }
 
   return (
-    <div className={cn(CARD, 'p-5 sm:p-7 space-y-5')}>
+    <div className={cn(CARD, 'p-5 sm:p-6 space-y-5')}>
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-stone-100">
         <div>
           <div className="flex items-center gap-2">
-            <span className="size-9 rounded-inner bg-accent-soft text-accent flex items-center justify-center">
+            <span className="size-9 rounded-tile bg-stone-100 text-accent flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </span>
-            <h3 className="text-lg heading text-stone-900">Cuines</h3>
+            <h3 className="text-base heading text-stone-900">Cuines</h3>
           </div>
           <p className="text-xs text-stone-500 mt-0.5">
             {groupName ? `Les cuines del grup «${groupName}»` : 'Les cuines del teu espai'}
@@ -96,7 +96,7 @@ export const CuisineStatsChart: React.FC<Props> = ({ restaurants, groupName, col
           </div>
         </div>
 
-        <div className="p-4 rounded-card bg-amber-50">
+        <div className="p-4 rounded-inner bg-stone-50">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900 mb-1">
             <Award className="w-4 h-4 text-amber-600" />
             <span>La més preferida</span>
@@ -107,7 +107,7 @@ export const CuisineStatsChart: React.FC<Props> = ({ restaurants, groupName, col
           </div>
         </div>
 
-        <div className="p-4 rounded-card bg-emerald-50">
+        <div className="p-4 rounded-inner bg-stone-50">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-900 mb-1">
             <CheckCircle className="w-4 h-4 text-emerald-600" />
             <span>Restaurants visitats</span>
@@ -129,9 +129,9 @@ export const CuisineStatsChart: React.FC<Props> = ({ restaurants, groupName, col
               <span className="truncate font-semibold text-stone-700" title={row.cuisine}>
                 {row.cuisine}
               </span>
-              <div className="h-2.5 rounded-full bg-stone-100 overflow-hidden">
+              <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-brand transition-[width] duration-500"
+                  className="h-full rounded-full bg-accent transition-[width] duration-500"
                   style={{ width: `${(value / maxValue) * 100}%` }}
                 />
               </div>

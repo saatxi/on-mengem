@@ -8,7 +8,7 @@ interface Props {
   onClose: () => void;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
-  /** Classes extra del panell (p. ex. border-beam per destacar-lo). */
+  /** Classes extra del panell. */
   className?: string;
   /** Al mòbil ocupa tota la pantalla en lloc de ser un full que puja des de baix. */
   fullScreenOnMobile?: boolean;

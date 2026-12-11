@@ -21,44 +21,42 @@ export const WelcomeOnboarding: React.FC = () => {
   };
 
   return (
-    <div className="relative isolate overflow-hidden min-h-screen flex flex-col justify-center items-center p-4">
-      {/* Fons «aurora»: taques difuminades dels colors de marca que es mouen a poc a poc */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-40 pointer-events-none">
-        <div className="absolute -top-20 left-[10%] size-80 rounded-full bg-accent blur-3xl animate-drift-1" />
-        <div className="absolute -bottom-28 right-[8%] size-80 rounded-full bg-accent-2 blur-3xl animate-drift-2" />
-        <div className="absolute top-1/3 left-[55%] size-56 rounded-full bg-amber-400 blur-3xl animate-drift-3" />
-      </div>
-      <div className="w-full max-w-md bg-surface/85 backdrop-blur-xl rounded-[calc(var(--radius-card)+0.5rem)] p-6 sm:p-9 shadow-modal shadow-accent/10 ring-thin ring-card-edge text-center">
-        {/* Brand Icon */}
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-card bg-brand text-on-accent shadow-popover shadow-accent/30 mb-5">
-          <Utensils className="w-10 h-10" />
+    <div className="min-h-screen flex flex-col justify-center items-center px-5 py-10">
+      <div className="w-full max-w-sm">
+        {/* Marca */}
+        <div className="flex items-center gap-2.5">
+          <span className="size-9 rounded-inner bg-accent text-on-accent flex items-center justify-center">
+            <Utensils className="size-5" />
+          </span>
+          <span className="heading text-lg text-stone-900">On mengem?</span>
         </div>
 
-        {/* Title */}
-        <h1 className="text-4xl heading text-stone-900">On mengem?</h1>
-        <p className="mt-2 text-sm text-stone-600 leading-relaxed">
-          L'aplicació per organitzar els teus restaurants preferits, la llista de desitjats i compartir-ho amb els teus grups en temps real.
+        <h1 className="mt-10 text-[32px] leading-tight heading text-stone-900 text-balance">La teva llibreta de restaurants</h1>
+        <p className="mt-3 text-[15px] text-stone-600 leading-relaxed">
+          Organitza els restaurants on has anat, la llista dels que vols provar i comparteix-ho amb els teus grups en temps real.
         </p>
 
-        {/* Features Checklist */}
-        <div className="mt-6 mb-7 text-left space-y-2.5 p-4 rounded-card bg-stone-50 text-sm text-stone-700">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+        {/* Què hi trobaràs */}
+        <ul className="mt-8 mb-8 space-y-3 text-sm text-stone-700">
+          <li className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 size-4 text-stone-500 shrink-0" />
             <span>Catàleg de restaurants amb valoracions, notes i preus</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <BookmarkPlus className="w-4 h-4 text-violet-700 flex-shrink-0" />
+          </li>
+          <li className="flex items-start gap-3">
+            <BookmarkPlus className="mt-0.5 size-4 text-stone-500 shrink-0" />
             <span>Llista de desitjats per anar provant llocs nous</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <Users className="w-4 h-4 text-accent flex-shrink-0" />
-            <span>Espai personal i grups compartits en temps real amb codi d'invitació</span>
-          </div>
-        </div>
+          </li>
+          <li className="flex items-start gap-3">
+            <Users className="mt-0.5 size-4 text-stone-500 shrink-0" />
+            <span>Espai personal i grups compartits amb codi d'invitació</span>
+          </li>
+        </ul>
 
         {/* Error message if any */}
         {loginError && (
-          <div className="mb-4 p-3 rounded-inner bg-red-50 border border-red-200 text-xs text-red-600 font-medium">{loginError}</div>
+          <div role="alert" className="mb-4 p-3 rounded-inner bg-red-50 ring-thin ring-red-200 text-[13px] text-red-800">
+            {loginError}
+          </div>
         )}
 
         {/* Google Sign-In Button */}
@@ -66,7 +64,7 @@ export const WelcomeOnboarding: React.FC = () => {
           type="button"
           onClick={handleGoogleLogin}
           disabled={googleLoading}
-          className="w-full flex items-center justify-center gap-3 py-3.5 px-5 rounded-control font-semibold text-stone-800 bg-surface hover:bg-stone-50 ring-thin ring-line shadow-card hover:shadow-card-hover transition-[background-color,box-shadow,transform] active:scale-[0.98] text-sm"
+          className="w-full flex items-center justify-center gap-3 py-3 px-5 rounded-control font-medium text-stone-900 bg-surface hover:bg-stone-100 ring-thin ring-line transition-[background-color,transform] active:scale-[0.98] text-[15px]"
         >
           {googleLoading ? (
             <span className="text-stone-500">Iniciant sessió...</span>
@@ -95,7 +93,7 @@ export const WelcomeOnboarding: React.FC = () => {
           )}
         </button>
 
-        <p className="mt-4 text-xs text-stone-500">Autenticació oficial segura amb el teu compte de Google.</p>
+        <p className="mt-3 text-xs text-stone-500 text-center">Entres amb el teu compte de Google; no et demanem cap contrasenya.</p>
 
         {/* Usuaris de supabase/seed.sql: el build de producció elimina aquest bloc */}
         {import.meta.env.MODE === 'localdb' && <DevLogin />}

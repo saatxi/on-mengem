@@ -49,7 +49,7 @@ export const Toast: React.FC<Props> = ({ message, onClose, variant = 'error', ac
             shown.action?.onClick();
             onClose();
           }}
-          className="ml-1 px-2 py-1 rounded-soft font-bold underline underline-offset-2 hover:opacity-80 transition"
+          className="ml-1 px-2 py-1 rounded-soft font-semibold underline underline-offset-2 hover:opacity-80 transition"
         >
           {shown.action.label}
         </button>

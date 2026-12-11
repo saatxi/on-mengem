@@ -78,7 +78,7 @@ export const PWAInstallButton: React.FC = () => {
                       ]
                   ).map((step, i) => (
                     <div key={i} className="flex items-start gap-3 p-2.5 rounded-inner bg-accent-soft/60">
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-on-accent flex items-center justify-center text-xs font-bold">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-on-accent flex items-center justify-center text-xs font-semibold">
                         {i + 1}
                       </span>
                       <p>{step}</p>

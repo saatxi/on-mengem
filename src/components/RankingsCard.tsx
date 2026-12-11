@@ -45,14 +45,14 @@ export const RankingsCard: React.FC<Props> = ({ restaurants, allRestaurants, onS
   }, [mode, restaurants, allRestaurants]);
 
   return (
-    <div className={cn(CARD, 'p-5 sm:p-7 space-y-5')}>
+    <div className={cn(CARD, 'p-5 sm:p-6 space-y-5')}>
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-stone-100">
         <div>
           <div className="flex items-center gap-2">
-            <span className="size-9 rounded-inner bg-amber-100 text-amber-600 flex items-center justify-center">
+            <span className="size-9 rounded-tile bg-stone-100 text-amber-500 flex items-center justify-center">
               <Trophy className="w-4 h-4" />
             </span>
-            <h3 className="text-lg heading text-stone-900">Rànquings</h3>
+            <h3 className="text-base heading text-stone-900">Rànquings</h3>
           </div>
           <p className="text-xs text-stone-500 mt-0.5">
             {mode === 'forgotten' ? 'Ben valorats que fa temps que no visiteu.' : 'Els cinc primers del període.'}
@@ -77,10 +77,10 @@ export const RankingsCard: React.FC<Props> = ({ restaurants, allRestaurants, onS
                   {cuisineStyle(restaurant.cuisine).emoji}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold text-stone-900">{restaurant.name}</span>
+                  <span className="block truncate font-semibold text-stone-900">{restaurant.name}</span>
                   {restaurant.cuisine && <span className="block truncate text-xs text-stone-500">{restaurant.cuisine}</span>}
                 </span>
-                <span className="flex items-center gap-1 text-sm font-bold tabular-nums text-stone-700 whitespace-nowrap">
+                <span className="flex items-center gap-1 text-sm font-semibold tabular-nums text-stone-700 whitespace-nowrap">
                   {mode === 'rated' && <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />}
                   {mode === 'repeated' && <Repeat className="w-3.5 h-3.5 text-stone-400" />}
                   {mode === 'forgotten' && <Undo2 className="w-3.5 h-3.5 text-stone-400" />}

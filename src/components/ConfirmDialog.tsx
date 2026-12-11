@@ -68,7 +68,7 @@ export const DialogProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       {request && (
         <Modal label={request.message} onClose={() => close(false)} size="sm">
           <div className="p-6 space-y-3">
-            <p className="text-base font-bold text-stone-900">{request.message}</p>
+            <p className="text-base heading text-stone-900">{request.message}</p>
             {request.details && <p className="text-sm text-stone-600 whitespace-pre-line">{request.details}</p>}
           </div>
           <div className="flex gap-2 px-6 pb-6">
@@ -77,15 +77,15 @@ export const DialogProvider: React.FC<{ children: React.ReactNode }> = ({ childr
                 Cancel·lar
               </Button>
             )}
-            <button
+            <Button
               type="button"
               onClick={() => close(true)}
-              className={`flex-1 py-3 rounded-inner text-sm font-bold text-white shadow-raised transition ${
-                request.destructive ? 'bg-red-600 hover:bg-red-700' : 'bg-accent hover:bg-accent-hover'
-              }`}
+              variant={request.destructive ? 'danger' : 'primary'}
+              size="lg"
+              className="flex-1"
             >
               {request.confirmLabel ?? 'Acceptar'}
-            </button>
+            </Button>
           </div>
         </Modal>
       )}

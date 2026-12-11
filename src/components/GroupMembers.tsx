@@ -37,7 +37,7 @@ export const GroupMembers: React.FC<Props> = ({ group, onJoinGroup, onCreateGrou
   };
 
   const linkBtn =
-    'text-xs font-bold px-2 py-1 rounded-soft border-thin border-line hover:bg-stone-50 text-stone-700 transition disabled:opacity-50';
+    'text-xs font-semibold px-2 py-1 rounded-soft border-thin border-line hover:bg-stone-50 text-stone-700 transition disabled:opacity-50';
 
   return (
     <div className={cn(CARD, 'p-5 sm:p-7')}>
@@ -56,7 +56,7 @@ export const GroupMembers: React.FC<Props> = ({ group, onJoinGroup, onCreateGrou
           </button>
           <button
             onClick={onCreateGroup}
-            className="px-3 py-1.5 rounded-inner bg-inverse hover:opacity-90 text-on-inverse text-xs font-bold transition"
+            className="px-3 py-1.5 rounded-inner bg-inverse hover:opacity-90 text-on-inverse text-xs font-semibold transition"
           >
             + Crear nou grup
           </button>
@@ -83,10 +83,10 @@ export const GroupMembers: React.FC<Props> = ({ group, onJoinGroup, onCreateGrou
 
               {/* Al mòbil els botons van sota el nom, perquè un nom llarg no els faci desbordar */}
               <div className="min-w-0 flex-1 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-                <div className="min-w-0 text-sm font-bold text-stone-900 flex items-center gap-2">
+                <div className="min-w-0 text-sm font-semibold text-stone-900 flex items-center gap-2">
                   <span className="truncate">{isCurrent ? `${name} (Tu)` : name}</span>
                   {isGroupOwner && (
-                    <span className="shrink-0 text-xs uppercase font-bold px-2 py-0.5 rounded-control bg-accent-soft text-accent-ink">
+                    <span className="shrink-0 text-xs uppercase font-semibold px-2 py-0.5 rounded-soft bg-accent-soft text-accent-ink">
                       Creador
                     </span>
                   )}

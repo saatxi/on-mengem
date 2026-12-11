@@ -15,7 +15,6 @@
  *  - Ombres (to de les de targeta: --shadow-color): shadow-card, shadow-card-hover, shadow-raised, shadow-float, shadow-popover,
  *    shadow-modal; --elev-*: intensitat de cadascuna (0 = res). Les targetes no en fan: les separa la vora.
  *  - Lletra: font-sans, font-display i la utilitat heading (títols i xifres grans), amb --heading-weight i --heading-tracking.
- *  - Cuines: --cuisine-chroma i --cuisine-chroma-dark (intensitat del fons bg-cuisine).
  */
 @theme {
   --color-accent: #c2410c;
@@ -70,8 +69,6 @@
 
   --heading-weight: 600;
   --heading-tracking: -0.02em;
-  --cuisine-chroma: 0.03;
-  --cuisine-chroma-dark: 0.04;
 }
 
 /*

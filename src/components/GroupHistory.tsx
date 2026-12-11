@@ -18,9 +18,9 @@ interface Props {
 
 // Mateixos colors que les alertes d'alta de cada tipus (AlertsFeed)
 const ITEM_COLORS: Record<GroupChangeItemType, string> = {
-  restaurant: 'bg-accent-soft text-accent',
-  wishlist: 'bg-violet-100 text-violet-700',
-  visit: 'bg-emerald-100 text-emerald-600',
+  restaurant: 'bg-stone-100 text-accent',
+  wishlist: 'bg-stone-100 text-violet-700',
+  visit: 'bg-stone-100 text-emerald-700',
 };
 
 const confirmQuestion = (change: GroupChange) => {
@@ -105,7 +105,7 @@ export const GroupHistory: React.FC<Props> = ({ group }) => {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-bold text-stone-900 break-words">{changeTitle(change)}</p>
+                    <p className="text-sm font-semibold text-stone-900 break-words">{changeTitle(change)}</p>
                     <span className="text-xs text-stone-500 whitespace-nowrap shrink-0">{timeAgo(change.createdAt)}</span>
                   </div>
 
