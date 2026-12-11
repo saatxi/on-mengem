@@ -28,7 +28,6 @@ import { consumeLoginTourPending } from './utils/loginTour';
 import { useRestaurantLink } from './hooks/useRestaurantLink';
 import { oneOf, usePersistentState } from './hooks/usePersistentState';
 import { Utensils, BookmarkPlus, Users, Bell, Plus, BarChart3 } from 'lucide-react';
-import { cn } from './utils/cn';
 
 const TABS = ['restaurants', 'wishlist', 'group', 'stats', 'alerts'] as const;
 type TabType = (typeof TABS)[number];
@@ -264,10 +263,7 @@ export function MainApp() {
           <button
             onClick={() => (effectiveTab === 'wishlist' ? setShowAddWishlist(true) : setShowAddRestaurant(true))}
             aria-label={effectiveTab === 'wishlist' ? 'Proposar desitjat' : 'Afegir restaurant'}
-            className={cn(
-              'fixed bottom-[calc(var(--bottom-nav-h)+1rem)] right-4 sm:hidden z-40 w-14 h-14 rounded-[0.875rem] flex items-center justify-center shadow-float active:scale-95 transition-transform animate-scale-in',
-              effectiveTab === 'wishlist' ? 'bg-violet-600 text-white' : 'bg-accent text-on-accent',
-            )}
+            className="fixed bottom-[calc(var(--bottom-nav-h)+1rem)] right-4 sm:hidden z-40 w-14 h-14 rounded-card bg-accent text-on-accent flex items-center justify-center shadow-float active:scale-95 transition-transform animate-scale-in"
           >
             <Plus className="w-6 h-6" />
           </button>
