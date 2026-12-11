@@ -21,7 +21,7 @@ export const PWAInstallButton: React.FC = () => {
     return (
       <button
         onClick={install}
-        className="flex items-center gap-1.5 rounded-control bg-brand hover:brightness-110 p-2 sm:px-3.5 text-xs font-semibold text-white shadow-raised shadow-accent/30 transition-[filter,transform] active:scale-[0.96]"
+        className="flex items-center gap-1.5 rounded-control bg-brand hover:brightness-110 p-2 sm:px-3.5 text-xs font-semibold text-on-accent shadow-raised shadow-accent/30 transition-[filter,transform] active:scale-[0.96]"
         title="Instal·la On mengem? al teu dispositiu"
         aria-label="Instal·lar app"
       >
@@ -78,7 +78,7 @@ export const PWAInstallButton: React.FC = () => {
                       ]
                   ).map((step, i) => (
                     <div key={i} className="flex items-start gap-3 p-2.5 rounded-inner bg-accent-soft/60">
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center text-xs font-bold">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-on-accent flex items-center justify-center text-xs font-bold">
                         {i + 1}
                       </span>
                       <p>{step}</p>

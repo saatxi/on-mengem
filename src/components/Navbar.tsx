@@ -42,7 +42,7 @@ export const Navbar: React.FC<Props> = ({ onOpenCreateGroup, onOpenJoinGroup, on
         {/* Logo and Group Selector */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="w-9 h-9 rounded-inner bg-brand flex items-center justify-center text-white shadow-raised shadow-accent/30">
+            <div className="w-9 h-9 rounded-inner bg-brand flex items-center justify-center text-on-accent shadow-raised shadow-accent/30">
               <Utensils className="w-5 h-5" />
             </div>
             <span className="heading text-xl text-stone-900 hidden sm:inline">On mengem?</span>

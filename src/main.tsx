@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary';
 // Font autoallotjada: funciona offline (PWA) i no envia la IP dels visitants a Google
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
 import './index.css';
 
 // Preferència de l'antic selector d'estils, que ja no existeix

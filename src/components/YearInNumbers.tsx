@@ -62,7 +62,7 @@ export const YearInNumbers: React.FC<Props> = ({ restaurants, wishlist, spaceNam
           </div>
         )}
 
-        <div className="rounded-card bg-brand p-6 text-white">
+        <div className="rounded-card bg-brand p-6 text-on-accent">
           <p className="text-sm font-semibold opacity-90">Visites</p>
           <BigNumber value={summary.visits} className="text-6xl" />
           <p className="text-sm font-medium opacity-90 mt-1">

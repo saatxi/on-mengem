@@ -7,8 +7,8 @@ interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS = {
-  primary: 'bg-accent hover:bg-accent-hover text-white shadow-raised shadow-accent/25',
-  brand: 'bg-brand hover:brightness-110 text-white shadow-raised shadow-accent/30',
+  primary: 'bg-accent hover:bg-accent-hover text-on-accent shadow-raised shadow-accent/25',
+  brand: 'bg-brand hover:brightness-110 text-on-accent shadow-raised shadow-accent/30',
   wish: 'bg-violet-600 hover:bg-violet-700 text-white shadow-raised shadow-violet-600/25',
   success: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-raised shadow-emerald-600/20',
   danger: 'bg-red-600 hover:bg-red-700 text-white shadow-raised shadow-red-600/20',

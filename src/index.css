@@ -149,22 +149,18 @@
  * src/styles/ en regula la intensitat amb --elev-* (0 les deixa a zero i no es veuen).
  */
 @utility shadow-card {
-  --tw-shadow: calc(var(--shadow-x-card) * var(--shadow-soft)) calc(1px * var(--elev-card) * var(--shadow-soft))
-      calc(2px * var(--elev-card) * var(--shadow-soft) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(5% * var(--shadow-alpha)), transparent)),
-    var(--shadow-x-card) calc(4px * var(--elev-card)) calc(16px * var(--elev-card) * var(--shadow-blur))
-      calc(-4px * var(--elev-card) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(8% * var(--shadow-alpha)), transparent));
+  --tw-shadow: 0 calc(1px * var(--elev-card)) calc(2px * var(--elev-card))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 5%, transparent)),
+    0 calc(4px * var(--elev-card)) calc(16px * var(--elev-card)) calc(-4px * var(--elev-card))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 8%, transparent));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
 @utility shadow-card-hover {
-  --tw-shadow: calc(var(--shadow-x-card-hover) * var(--shadow-soft)) calc(2px * var(--elev-card-hover) * var(--shadow-soft))
-      calc(4px * var(--elev-card-hover) * var(--shadow-soft) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(6% * var(--shadow-alpha)), transparent)),
-    var(--shadow-x-card-hover) calc(16px * var(--elev-card-hover)) calc(32px * var(--elev-card-hover) * var(--shadow-blur))
-      calc(-8px * var(--elev-card-hover) * var(--shadow-blur))
-      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) calc(16% * var(--shadow-alpha)), transparent));
+  --tw-shadow: 0 calc(2px * var(--elev-card-hover)) calc(4px * var(--elev-card-hover))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 6%, transparent)),
+    0 calc(16px * var(--elev-card-hover)) calc(32px * var(--elev-card-hover)) calc(-8px * var(--elev-card-hover))
+      var(--tw-shadow-color, color-mix(in oklab, var(--shadow-color) 16%, transparent));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
@@ -215,7 +211,6 @@
   font-family: var(--font-display);
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
-  text-shadow: var(--heading-glow);
 }
 
 /* Degradat de marca (logo, botó flotant, accions destacades) */
@@ -349,16 +344,9 @@
 }
 
 @layer base {
-  /* Fons general amb un halo suau de l'accent a dalt */
+  /* Fons general: paper pla */
   body {
     background-color: var(--color-stone-50);
-    background-image: radial-gradient(
-      60rem 28rem at 50% -12rem,
-      color-mix(in oklab, var(--color-accent) var(--page-glow), transparent),
-      transparent
-    );
-    background-attachment: fixed;
-    background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
     font-family: var(--font-sans);
   }

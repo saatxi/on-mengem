@@ -36,7 +36,7 @@ export const StatsTab: React.FC<Props> = ({ restaurants, wishlist, groupName, on
       {latestVisitYear !== undefined && (
         <button
           onClick={() => setShowYearInNumbers(true)}
-          className="w-full flex items-center gap-4 p-5 rounded-card bg-brand text-white text-left shadow-card hover:shadow-card-hover active:scale-[0.99] transition-[box-shadow,transform]"
+          className="w-full flex items-center gap-4 p-5 rounded-card bg-brand text-on-accent text-left shadow-card hover:shadow-card-hover active:scale-[0.99] transition-[box-shadow,transform]"
         >
           <span className="size-12 shrink-0 rounded-inner bg-white/20 flex items-center justify-center">
             <Sparkles className="size-5" />

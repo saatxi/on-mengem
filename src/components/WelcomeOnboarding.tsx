@@ -30,7 +30,7 @@ export const WelcomeOnboarding: React.FC = () => {
       </div>
       <div className="w-full max-w-md bg-surface/85 backdrop-blur-xl rounded-[calc(var(--radius-card)+0.5rem)] p-6 sm:p-9 shadow-modal shadow-accent/10 ring-thin ring-card-edge text-center">
         {/* Brand Icon */}
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-card bg-brand text-white shadow-popover shadow-accent/30 mb-5">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-card bg-brand text-on-accent shadow-popover shadow-accent/30 mb-5">
           <Utensils className="w-10 h-10" />
         </div>
 

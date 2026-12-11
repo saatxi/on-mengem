@@ -77,7 +77,7 @@ const buildSlides = (nickname?: string): Slide[] => [
             <span className="px-2.5 py-1 rounded-control bg-accent-soft font-semibold text-accent-ink">Per anar</span>
           </div>
         </div>
-        <span className="absolute bottom-5 right-[12%] size-11 rounded-full bg-brand text-white flex items-center justify-center shadow-float shadow-accent/30">
+        <span className="absolute bottom-5 right-[12%] size-11 rounded-full bg-brand text-on-accent flex items-center justify-center shadow-float shadow-accent/30">
           <Plus className="size-5" />
         </span>
       </div>
